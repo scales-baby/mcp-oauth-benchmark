@@ -1,0 +1,55 @@
+name: Request a re-test after fixing OAuth
+description: Tell us a listed server has changed since the 2026-12-23 snapshot.
+title: "[Re-test] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check your fix now with the [Nest MCP Checker](https://nest.scales.baby/mcp-checker/). It runs live, but uses a longer checklist and a score out of 100. For the same five checks as this benchmark, use the [one-line `--summary` command](https://github.com/scales-baby/mcp-oauth-benchmark/blob/main/CONTRIBUTING.md#check-a-server-yourself).
+
+        This issue is public, so please leave out tokens, private URLs and account details.
+  - type: dropdown
+    id: server
+    attributes:
+      label: Server
+      description: The first 10 scored below 5/5. Hugging Face was not scored because our own request filter blocked a metadata link.
+      options:
+        - Asana
+        - Box
+        - ClickUp
+        - Figma
+        - GitHub
+        - HubSpot
+        - Prisma
+        - Slack
+        - Supabase
+        - Webflow
+        - Hugging Face
+        - Another listed server
+    validations:
+      required: true
+  - type: input
+    id: mcp-url
+    attributes:
+      label: Official Remote MCP URL
+      description: If the documented URL has changed, give the new one.
+      placeholder: https://mcp.example.com/mcp
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed?
+      description: One line is enough. You can also paste the `--summary` output here.
+      placeholder: We now list refresh_token in grant_types_supported.
+    validations:
+      required: true
+  - type: dropdown
+    id: disclosure
+    attributes:
+      label: Your connection to this server
+      options:
+        - Maintainer (I build it or work for the provider)
+        - Community (I have no affiliation with the provider)
+    validations:
+      required: true

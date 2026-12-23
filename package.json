@@ -1,6 +1,6 @@
 {
   "name": "mcp-oauth-benchmark",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Signed-out OAuth discovery results for 30 remote MCP servers, with an offline replay.",
   "license": "MIT",

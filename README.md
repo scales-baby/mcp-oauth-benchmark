@@ -50,6 +50,8 @@ How far can an MCP client get with only the URL from a provider's setup guide? W
 
 **[Interactive leaderboard](https://nest.scales.baby/mcp-leaderboard/)** · **[Test your own server](https://nest.scales.baby/mcp-checker/)** · [Full report](STATE-OF-REMOTE-MCP-2026.md) · [Per-request data](benchmark-results.json) · [Leaderboard JSON](leaderboard-data.json)
 
+**[Submit a server](https://github.com/scales-baby/mcp-oauth-benchmark/issues/new?template=submit-server.yml)** · **[Request a re-test](https://github.com/scales-baby/mcp-oauth-benchmark/issues/new?template=retest-server.yml)** · [Contributing](CONTRIBUTING.md)
+
 Context7 publishes OAuth metadata but starts without sign-in, so its "yes" cells are outside the 26.
 
 **Who made this:** we build Nest, one of the servers in the table, and we maintain the [certifier](https://github.com/scales-baby/mcp-connector-certifier) that ran the checks. We also chose the scoring rules. Nest went through the same code as everyone else, and you can replay every score.
@@ -72,7 +74,7 @@ A warning costs the point, so this is a strict checklist. A lower score does not
 - **How secure a server is.** This is not a security audit, a ranking of products or a directory approval.
 - **How the wider ecosystem looks.** These are 30 hand-picked servers, tested once, from one network, within about two minutes. Servers may have changed since.
 
-We make Nest. This benchmark is not made or endorsed by Anthropic, OpenAI or any other provider listed. If a result about your server is wrong or out of date, please [open an issue](https://github.com/scales-baby/mcp-oauth-benchmark/issues).
+We make Nest. This benchmark is not made or endorsed by Anthropic, OpenAI or any other provider listed. If a result about your server is wrong or out of date, please [request a re-test](https://github.com/scales-baby/mcp-oauth-benchmark/issues/new?template=retest-server.yml) or [open an issue](https://github.com/scales-baby/mcp-oauth-benchmark/issues).
 
 ## Reproduce the results offline
 
@@ -113,13 +115,15 @@ If a run is interrupted, `collect` will not repeat a request it may already have
 
 The quickest way is the [Nest MCP Checker](https://nest.scales.baby/mcp-checker/). Paste a public MCP URL and get a score out of 100. It uses a different, longer checklist, so its score will not match the one here.
 
-For a deeper check, run the [certifier](https://github.com/scales-baby/mcp-connector-certifier) from your terminal:
+To run the same five checks as this benchmark, use the [certifier](https://github.com/scales-baby/mcp-connector-certifier) with `--summary`:
 
 ```sh
-npx --allow-remote=all https://github.com/scales-baby/mcp-connector-certifier/releases/download/v1.0.0/mcp-connector-certifier-1.0.0.tgz --url https://your-mcp.example.com/mcp
+npx --allow-remote=all https://github.com/scales-baby/mcp-connector-certifier/releases/download/v1.1.0/mcp-connector-certifier-1.1.0.tgz --url https://your-mcp.example.com/mcp --summary
 ```
 
-npm 12 needs `--allow-remote=all` to install from a URL. The certifier does much more than this benchmark did. By default it registers up to two OAuth clients, tries two unsafe registrations, sends invalid requests and can call read-only tools. Add `--no-register --no-calls` to turn off the registrations and tool calls, and only point it at servers you are allowed to test.
+npm 12 needs `--allow-remote=all` to install from a URL.
+
+For a deeper check, leave out `--summary`. The full run does much more than this benchmark did. By default it registers up to two OAuth clients, tries two unsafe registrations, sends invalid requests and can call read-only tools. Add `--no-register --no-calls` to turn off the registrations and tool calls, and only point it at servers you are allowed to test.
 
 To link your README to the checker, add this badge:
 

@@ -1,0 +1,42 @@
+name: Submit a public Remote MCP server
+description: Suggest a server for the next benchmark snapshot and leaderboard.
+title: "[Submit] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Four short answers. This issue is public, so please leave out tokens, private URLs and account details.
+
+        We review suggestions for the next snapshot of the [leaderboard](https://nest.scales.baby/mcp-leaderboard/). Opening an issue does not add a server automatically.
+  - type: input
+    id: server-name
+    attributes:
+      label: Server name
+      placeholder: Example
+    validations:
+      required: true
+  - type: input
+    id: mcp-url
+    attributes:
+      label: Official Remote MCP URL
+      description: The exact HTTPS URL a client would use, as written in the provider's docs.
+      placeholder: https://mcp.example.com/mcp
+    validations:
+      required: true
+  - type: input
+    id: docs-url
+    attributes:
+      label: Docs URL
+      description: The provider's own public page that shows this MCP URL.
+      placeholder: https://docs.example.com/mcp
+    validations:
+      required: true
+  - type: dropdown
+    id: disclosure
+    attributes:
+      label: Your connection to this server
+      options:
+        - Maintainer (I build it or work for the provider)
+        - Community (I have no affiliation with the provider)
+    validations:
+      required: true
