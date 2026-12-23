@@ -1,0 +1,5 @@
+.certifier/
+.npmcache/
+.run-*/
+node_modules/
+.DS_Store

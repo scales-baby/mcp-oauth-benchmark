@@ -1,0 +1,3372 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-23T15:04:39.661Z",
+  "finishedAt": "2026-12-23T15:06:43.316Z",
+  "verifiedOn": "2026-12-23",
+  "certifier": {
+    "repository": "https://github.com/scales-baby/mcp-connector-certifier",
+    "version": "1.0.0",
+    "commit": "4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc",
+    "node": "v26.10.0",
+    "hashes": {
+      "endpoints.json": "cfb5efeb7ff8440d691dcb71b6b4d5cc952b69d783a37aed08885eb72cc0ed2c",
+      ".certifier/dist/cli.js": "7129e4c2efd81b3f334c3628056c3f80ee83bbde3953361dee62185ebe524938",
+      ".certifier/dist/certifier.js": "29b5a283b7730ec7fb3930ebf96790e8e49f8e0f8174ba0cde8da7644d54037d",
+      ".certifier/dist/rules.js": "c407aac1ae1dc818da704e4e2a82b67979d2dd155549f326a9c9c17edb3fc570"
+    },
+    "limits": {
+      "intervalMs": 1100,
+      "requestMs": 10000,
+      "endpointMs": 85000,
+      "maxInitializations": 1,
+      "maxMetadataGets": 6,
+      "maxBytes": 524288,
+      "retries": 0
+    },
+    "flags": [
+      "--no-register",
+      "--no-calls"
+    ],
+    "engine": {
+      "collect.mjs": "5467be8025931107bc335cd1c83a37f740d9d8cf23407dcebd6583ba7f1eecc0",
+      "policy.mjs": "b075bb37640a61f64df323972892e1e6651f3703b3836607a145a13100baa0d4",
+      "public-only.mjs": "d6c18f965453a40292d5ded89d0a37fcf178e7069d162aa88cc620b3978c1c4f"
+    }
+  },
+  "profile": {
+    "id": "public-discovery-v1",
+    "conditions": [
+      "CLI oauth.challenge passes on the signed-out 401",
+      "CLI oauth.resource_metadata passes",
+      "CLI oauth.server_metadata passes",
+      "CLI oauth.pkce_advertised passes",
+      "HTTPS DCR endpoint or CIMD with token auth method none is advertised"
+    ],
+    "denominator": "Endpoints returning HTTP 401 to initialize. Public starts and transport errors are separate.",
+    "interpretation": "Five green signals, including no warnings on the four selected CLI checks. This is a benchmark convention. Sign-in, enforcement, registration and directory approval are untested."
+  },
+  "links": {
+    "checker": "https://nest.scales.baby/mcp-checker/",
+    "badge": "https://nest.scales.baby/api/mcp-badge",
+    "claude": "https://claude.com/docs/connectors/building/authentication",
+    "chatgpt": "https://developers.openai.com/plugins/build/auth",
+    "mcp": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+    "rfc9728": "https://www.rfc-editor.org/rfc/rfc9728.html",
+    "rfc8414": "https://www.rfc-editor.org/rfc/rfc8414.html",
+    "cors": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+  },
+  "summary": {
+    "total": 30,
+    "initialStatuses": {
+      "200": 3,
+      "401": 26,
+      "404": 1
+    },
+    "initializations": 30,
+    "metadataGets": 58,
+    "challenged": 26,
+    "publicStarts": 3,
+    "unresolved": 1,
+    "strictPass": 15,
+    "fullyScored": 25,
+    "coreDiscovery": 24,
+    "outcomes": {
+      "discovery_gap": 1,
+      "incomplete": 1,
+      "pass": 15,
+      "public_start": 3,
+      "review": 9,
+      "unresolved": 1
+    },
+    "inChallengeCohort": {
+      "pointer": 26,
+      "viaHeader": 25,
+      "resourceDocument": 26,
+      "issuerDocument": 26,
+      "s256": 26,
+      "dcr": 21,
+      "cimd": 11,
+      "automatic": 21,
+      "review": 9,
+      "incomplete": 1,
+      "failedRows": 1
+    },
+    "gapFrequencies": [
+      {
+        "id": "public_client",
+        "count": 7
+      },
+      {
+        "id": "registration",
+        "count": 5
+      },
+      {
+        "id": "pkce_extra",
+        "count": 2
+      },
+      {
+        "id": "refresh",
+        "count": 2
+      },
+      {
+        "id": "resource_mismatch",
+        "count": 1
+      }
+    ],
+    "signInsTested": 0
+  },
+  "interpretation": {
+    "cli": "Exact selected CLI statuses before scope correction. Filtered operations can cause artificial failures here. Use analysis.checks for measured outcomes.",
+    "checks": "Only checks supported by live observations. registration is an untested DCR operation or a CIMD metadata indication. Null means unknown or unscored.",
+    "core": "Resource matches, first issuer is HTTPS, issuer identity and HTTPS URLs match certifier rules, code is offered, authorization_code is listed if grants are explicit, S256 is advertised. Only complete 401 chains count.",
+    "gapFrequencies": "Overlapping criteria among fully scored challenges. Sorted by count, then ID. Review items include optional metadata.",
+    "cors": "No Origin or OPTIONS request. allowOrigin is the observed header: null for absent, * for wildcard, specific for other origins, the string null for a literal null. exposesChallenge checks for the explicit WWW-Authenticate name.",
+    "traffic": "Unmodified CLI with a restricted fetch adapter. One initialize and bounded discovery GETs. No tokens, client registration, tool calls or login. No redirects or retries."
+  },
+  "observations": [
+    {
+      "name": "Nest",
+      "url": "https://nest.scales.baby/mcp",
+      "source": "https://nest.scales.baby/",
+      "startedAt": "2026-12-23T15:04:39.661Z",
+      "finishedAt": "2026-12-23T15:04:42.729Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:04:39.805Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 306
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:04:41.215Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 148
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:04:42.466Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 258
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "source": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "startedAt": "2026-12-23T15:04:43.832Z",
+      "finishedAt": "2026-12-23T15:04:46.515Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:04:43.960Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 180
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:04:45.243Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 106
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:04:46.452Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 36
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": true
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Linear",
+      "url": "https://mcp.linear.app/mcp",
+      "source": "https://linear.app/docs/mcp",
+      "startedAt": "2026-12-23T15:04:47.619Z",
+      "finishedAt": "2026-12-23T15:04:50.171Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:04:47.746Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 96
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:04:48.945Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 96
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:04:50.143Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 21
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Sentry",
+      "url": "https://mcp.sentry.dev/mcp",
+      "source": "https://mcp.sentry.dev/",
+      "startedAt": "2026-12-23T15:04:51.274Z",
+      "finishedAt": "2026-12-23T15:04:53.874Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:04:51.402Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 204
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:04:52.709Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 28
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:04:53.838Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 25
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": true
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Stripe",
+      "url": "https://mcp.stripe.com",
+      "source": "https://docs.stripe.com/mcp",
+      "startedAt": "2026-12-23T15:04:54.977Z",
+      "finishedAt": "2026-12-23T15:04:57.874Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:04:55.116Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 277
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:04:56.496Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 10
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:04:57.609Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 258
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Notion",
+      "url": "https://mcp.notion.com/mcp",
+      "source": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "startedAt": "2026-12-23T15:04:58.977Z",
+      "finishedAt": "2026-12-23T15:05:01.459Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:04:59.109Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 92
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:00.304Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 27
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:01.433Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 20
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": true
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "GitHub",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "source": "https://github.com/github/github-mcp-server",
+      "startedAt": "2026-12-23T15:05:02.560Z",
+      "finishedAt": "2026-12-23T15:05:06.072Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:02.689Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 831
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:04.623Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 286
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:06.010Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 55
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": false,
+        "cimd": false,
+        "authMethodNone": false,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "review",
+        "score": 3,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "warn",
+          "pkce": "pass",
+          "dcrAdvertised": false,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": false,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "public_client",
+          "registration"
+        ]
+      }
+    },
+    {
+      "name": "Vercel",
+      "url": "https://mcp.vercel.com",
+      "source": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "startedAt": "2026-12-23T15:05:07.174Z",
+      "finishedAt": "2026-12-23T15:05:09.941Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:07.309Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 312
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:08.724Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 33
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:09.860Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 74
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": true
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Supabase",
+      "url": "https://mcp.supabase.com/mcp",
+      "source": "https://github.com/supabase-community/supabase-plugin/blob/main/README.md",
+      "startedAt": "2026-12-23T15:05:11.043Z",
+      "finishedAt": "2026-12-23T15:05:13.586Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:11.181Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 84
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:12.368Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 27
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:13.498Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 82
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": false,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "warn",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "review",
+        "score": 3,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "warn",
+          "pkce": "warn",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "public_client",
+          "pkce_extra"
+        ]
+      }
+    },
+    {
+      "name": "Figma",
+      "url": "https://mcp.figma.com/mcp",
+      "source": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/",
+      "startedAt": "2026-12-23T15:05:14.688Z",
+      "finishedAt": "2026-12-23T15:05:17.748Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:14.840Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": true
+          },
+          "elapsedMs": 263
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:16.207Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": true
+          },
+          "jsonObject": true,
+          "elapsedMs": 192
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:17.501Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": true
+          },
+          "jsonObject": true,
+          "elapsedMs": 238
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": false,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "review",
+        "score": 4,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "warn",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "public_client"
+        ]
+      }
+    },
+    {
+      "name": "Asana",
+      "url": "https://mcp.asana.com/v2/mcp",
+      "source": "https://developers.asana.com/docs/using-asanas-mcp-server",
+      "startedAt": "2026-12-23T15:05:18.850Z",
+      "finishedAt": "2026-12-23T15:05:23.111Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:18.984Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 1299
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:21.387Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 247
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:22.737Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 359
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": false,
+        "cimd": false,
+        "authMethodNone": false,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "review",
+        "score": 3,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "warn",
+          "pkce": "pass",
+          "dcrAdvertised": false,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": false,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "public_client",
+          "registration"
+        ]
+      }
+    },
+    {
+      "name": "Atlassian",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "source": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
+      "startedAt": "2026-12-23T15:05:24.215Z",
+      "finishedAt": "2026-12-23T15:05:27.108Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:24.354Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": "specific",
+            "exposesChallenge": true
+          },
+          "elapsedMs": 177
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:25.635Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "specific",
+            "exposesChallenge": true
+          },
+          "jsonObject": true,
+          "elapsedMs": 93
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:26.829Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 272
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": true
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Intercom (US)",
+      "url": "https://mcp.intercom.com/mcp",
+      "source": "https://developers.intercom.com/docs/guides/mcp",
+      "startedAt": "2026-12-23T15:05:28.216Z",
+      "finishedAt": "2026-12-23T15:05:30.807Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:28.352Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": true
+          },
+          "elapsedMs": 102
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:29.558Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 25
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:30.687Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 106
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "PayPal",
+      "url": "https://mcp.paypal.com/http",
+      "source": "https://developer.paypal.com/ai-tools/mcp-server",
+      "startedAt": "2026-12-23T15:05:31.910Z",
+      "finishedAt": "2026-12-23T15:05:32.169Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:32.061Z",
+          "status": 404,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 102
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": false,
+        "pointer": "absent"
+      },
+      "resource": null,
+      "authorization": null,
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "fail",
+        "oauth.resource_metadata": "fail",
+        "oauth.server_metadata": "fail",
+        "oauth.pkce_advertised": "blocked",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "unresolved",
+        "outcome": "unresolved",
+        "score": null,
+        "core": null,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "not_tested",
+          "resourceMetadata": "not_tested",
+          "issuerMetadata": "not_tested",
+          "pkce": "not_tested",
+          "dcrAdvertised": null,
+          "cimdAdvertised": null,
+          "publicRegistrationAdvertised": null,
+          "registration": "not_tested",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "http_404"
+        ]
+      }
+    },
+    {
+      "name": "Square",
+      "url": "https://mcp.squareup.com/mcp",
+      "source": "https://developer.squareup.com/docs/mcp",
+      "startedAt": "2026-12-23T15:05:33.272Z",
+      "finishedAt": "2026-12-23T15:05:35.820Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:33.405Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 111
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:34.618Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 55
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:35.775Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 37
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Webflow",
+      "url": "https://mcp.webflow.com/mcp",
+      "source": "https://developers.webflow.com/mcp/reference/getting-started",
+      "startedAt": "2026-12-23T15:05:36.923Z",
+      "finishedAt": "2026-12-23T15:05:39.423Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:37.064Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 102
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:38.270Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 25
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:39.397Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 20
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "warn",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "review",
+        "score": 4,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "warn",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "pkce_extra"
+        ]
+      }
+    },
+    {
+      "name": "PostHog",
+      "url": "https://mcp.posthog.com/mcp",
+      "source": "https://posthog.com/docs/model-context-protocol",
+      "startedAt": "2026-12-23T15:05:40.525Z",
+      "finishedAt": "2026-12-23T15:05:43.093Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:40.669Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 112
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:41.885Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 25
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:43.012Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 74
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": true
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Neon",
+      "url": "https://mcp.neon.tech/mcp",
+      "source": "https://neon.com/docs/ai/neon-mcp-server",
+      "startedAt": "2026-12-23T15:05:44.196Z",
+      "finishedAt": "2026-12-23T15:05:47.396Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:44.328Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 323
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:45.754Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 259
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:47.116Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 273
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": true
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Prisma",
+      "url": "https://mcp.prisma.io/mcp",
+      "source": "https://www.prisma.io/mcp",
+      "startedAt": "2026-12-23T15:05:48.499Z",
+      "finishedAt": "2026-12-23T15:05:52.603Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:48.673Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 752
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:05:50.529Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 234
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:51.865Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 732
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": null,
+        "refreshToken": false,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "review",
+        "score": 4,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "warn",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "refresh"
+        ]
+      }
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/mcp?login",
+      "source": "https://huggingface.co/learn/context-course/unit2/mcp-clients",
+      "startedAt": "2026-12-23T15:05:53.706Z",
+      "finishedAt": "2026-12-23T15:05:56.843Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:53.843Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "elapsedMs": 314
+        },
+        {
+          "kind": "resource",
+          "via": "path",
+          "method": "GET",
+          "at": "2026-12-23T15:05:55.262Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "specific",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 240
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:05:56.604Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "specific",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 232
+        }
+      ],
+      "exclusions": [
+        "resource_challenge"
+      ],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "path",
+        "resourcePresent": true,
+        "resourceMatches": false,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": false,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "fail",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "incomplete",
+        "score": null,
+        "core": null,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "not_tested",
+          "issuerMetadata": "warn",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Context7",
+      "url": "https://mcp.context7.com/mcp",
+      "source": "https://github.com/upstash/context7",
+      "startedAt": "2026-12-23T15:05:57.945Z",
+      "finishedAt": "2026-12-23T15:06:01.497Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:05:58.080Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": true
+          },
+          "elapsedMs": 812
+        },
+        {
+          "kind": "resource",
+          "via": "path",
+          "method": "GET",
+          "at": "2026-12-23T15:05:59.997Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": true
+          },
+          "jsonObject": true,
+          "elapsedMs": 259
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:06:01.360Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 127
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": true,
+        "rpcError": null,
+        "bearer": false,
+        "pointer": "absent"
+      },
+      "resource": {
+        "via": "path",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 2,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "blocked",
+        "oauth.resource_metadata": "warn",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "public_start",
+        "outcome": "public_start",
+        "score": null,
+        "core": null,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "not_tested",
+          "resourceMetadata": "warn",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "DeepWiki",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "source": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+      "startedAt": "2026-12-23T15:06:02.599Z",
+      "finishedAt": "2026-12-23T15:06:06.615Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:06:02.732Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 1212
+        },
+        {
+          "kind": "resource",
+          "via": "path",
+          "method": "GET",
+          "at": "2026-12-23T15:06:05.047Z",
+          "status": 404,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 228
+        },
+        {
+          "kind": "resource",
+          "via": "root",
+          "method": "GET",
+          "at": "2026-12-23T15:06:06.378Z",
+          "status": 404,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 215
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": true,
+        "rpcError": null,
+        "bearer": false,
+        "pointer": "absent"
+      },
+      "resource": null,
+      "authorization": null,
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "na",
+        "oauth.resource_metadata": "na",
+        "oauth.server_metadata": "na",
+        "oauth.pkce_advertised": "na",
+        "oauth.registration": "na"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "public_start",
+        "outcome": "public_start",
+        "score": null,
+        "core": null,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "not_tested",
+          "resourceMetadata": "na",
+          "issuerMetadata": "not_tested",
+          "pkce": "not_tested",
+          "dcrAdvertised": null,
+          "cimdAdvertised": null,
+          "publicRegistrationAdvertised": null,
+          "registration": "not_tested",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Slack",
+      "url": "https://mcp.slack.com/mcp",
+      "source": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "startedAt": "2026-12-23T15:06:07.719Z",
+      "finishedAt": "2026-12-23T15:06:10.845Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:06:07.851Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 299
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:06:09.253Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 242
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:06:10.598Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 238
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": -32001,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": false,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": false,
+        "cimd": false,
+        "authMethodNone": false,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "fail",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "discovery_gap",
+        "score": 2,
+        "core": false,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "fail",
+          "issuerMetadata": "warn",
+          "pkce": "pass",
+          "dcrAdvertised": false,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": false,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "resource_mismatch",
+          "public_client",
+          "registration"
+        ]
+      }
+    },
+    {
+      "name": "Datadog (US1)",
+      "url": "https://mcp.datadoghq.com/v1/mcp",
+      "source": "https://docs.datadoghq.com/mcp_server/",
+      "startedAt": "2026-12-23T15:06:11.948Z",
+      "finishedAt": "2026-12-23T15:06:15.639Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:06:12.111Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 808
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:06:14.024Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 257
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:06:15.384Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 250
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Netlify",
+      "url": "https://mcp.netlify.com/mcp",
+      "source": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/",
+      "startedAt": "2026-12-23T15:06:16.742Z",
+      "finishedAt": "2026-12-23T15:06:19.951Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:06:16.883Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "elapsedMs": 295
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:06:18.282Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 331
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:06:19.716Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 230
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": false,
+        "authMethodNone": true,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": true,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "source": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "startedAt": "2026-12-23T15:06:21.053Z",
+      "finishedAt": "2026-12-23T15:06:24.075Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:06:21.187Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 273
+        },
+        {
+          "kind": "resource",
+          "via": "path",
+          "method": "GET",
+          "at": "2026-12-23T15:06:22.564Z",
+          "status": 302,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 199
+        },
+        {
+          "kind": "resource",
+          "via": "root",
+          "method": "GET",
+          "at": "2026-12-23T15:06:23.866Z",
+          "status": 302,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 201
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": true,
+        "rpcError": null,
+        "bearer": false,
+        "pointer": "absent"
+      },
+      "resource": null,
+      "authorization": null,
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "na",
+        "oauth.resource_metadata": "na",
+        "oauth.server_metadata": "na",
+        "oauth.pkce_advertised": "na",
+        "oauth.registration": "na"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "public_start",
+        "outcome": "public_start",
+        "score": null,
+        "core": null,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "not_tested",
+          "resourceMetadata": "na",
+          "issuerMetadata": "not_tested",
+          "pkce": "not_tested",
+          "dcrAdvertised": null,
+          "cimdAdvertised": null,
+          "publicRegistrationAdvertised": null,
+          "registration": "not_tested",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    },
+    {
+      "name": "HubSpot",
+      "url": "https://mcp.hubspot.com",
+      "source": "https://developers.hubspot.com/ai-tools/mcp",
+      "startedAt": "2026-12-23T15:06:25.178Z",
+      "finishedAt": "2026-12-23T15:06:29.300Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:06:25.314Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 1121
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:06:27.538Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 353
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:06:28.991Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 304
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": false,
+        "cimd": false,
+        "authMethodNone": false,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "review",
+        "score": 3,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "warn",
+          "pkce": "pass",
+          "dcrAdvertised": false,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": false,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "public_client",
+          "registration"
+        ]
+      }
+    },
+    {
+      "name": "Box",
+      "url": "https://mcp.box.com",
+      "source": "https://developer.box.com/guides/box-mcp",
+      "startedAt": "2026-12-23T15:06:30.402Z",
+      "finishedAt": "2026-12-23T15:06:34.223Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:06:30.538Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 295
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:06:31.937Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 863
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:06:33.902Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 314
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": false,
+        "cimd": false,
+        "authMethodNone": false,
+        "privateKeyJwt": false
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "blocked"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "review",
+        "score": 3,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "warn",
+          "pkce": "pass",
+          "dcrAdvertised": false,
+          "cimdAdvertised": false,
+          "publicRegistrationAdvertised": false,
+          "registration": "blocked",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "public_client",
+          "registration"
+        ]
+      }
+    },
+    {
+      "name": "ClickUp",
+      "url": "https://mcp.clickup.com/mcp",
+      "source": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
+      "startedAt": "2026-12-23T15:06:35.326Z",
+      "finishedAt": "2026-12-23T15:06:38.932Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:06:35.462Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": true
+          },
+          "elapsedMs": 710
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:06:37.276Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": true
+          },
+          "jsonObject": true,
+          "elapsedMs": 269
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:06:38.647Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": "*",
+            "exposesChallenge": true
+          },
+          "jsonObject": true,
+          "elapsedMs": 279
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": false,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": true
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "warn",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "review",
+        "score": 4,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "warn",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": [
+          "refresh"
+        ]
+      }
+    },
+    {
+      "name": "monday.com",
+      "url": "https://mcp.monday.com/mcp",
+      "source": "https://developer.monday.com/api-reference/docs/integrate-with-monday-mcp",
+      "startedAt": "2026-12-23T15:06:40.034Z",
+      "finishedAt": "2026-12-23T15:06:43.316Z",
+      "requests": [
+        {
+          "kind": "initialize",
+          "via": "documented",
+          "method": "POST",
+          "at": "2026-12-23T15:06:40.172Z",
+          "status": 401,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "elapsedMs": 336
+        },
+        {
+          "kind": "resource",
+          "via": "challenge",
+          "method": "GET",
+          "at": "2026-12-23T15:06:41.612Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 261
+        },
+        {
+          "kind": "authorization",
+          "via": "rfc8414",
+          "method": "GET",
+          "at": "2026-12-23T15:06:42.975Z",
+          "status": 200,
+          "cors": {
+            "allowOrigin": null,
+            "exposesChallenge": false
+          },
+          "jsonObject": true,
+          "elapsedMs": 334
+        }
+      ],
+      "exclusions": [],
+      "hello": {
+        "initialized": false,
+        "rpcError": null,
+        "bearer": true,
+        "pointer": "https"
+      },
+      "resource": {
+        "via": "challenge",
+        "resourcePresent": true,
+        "resourceMatches": true,
+        "authorizationServerCount": 1,
+        "firstIssuerHttps": true
+      },
+      "authorization": {
+        "via": "rfc8414",
+        "issuerMatches": true,
+        "authorizationEndpointHttps": true,
+        "tokenEndpointHttps": true,
+        "responseTypeCode": true,
+        "authorizationCode": true,
+        "refreshToken": true,
+        "pkceS256": true,
+        "dcr": true,
+        "cimd": true,
+        "authMethodNone": true,
+        "privateKeyJwt": true
+      },
+      "cli": {
+        "transport.https": "pass",
+        "transport.no_redirect": "pass",
+        "oauth.challenge": "pass",
+        "oauth.resource_metadata": "pass",
+        "oauth.server_metadata": "pass",
+        "oauth.pkce_advertised": "pass",
+        "oauth.registration": "pass"
+      },
+      "executionError": null,
+      "analysis": {
+        "mode": "challenge",
+        "outcome": "pass",
+        "score": 5,
+        "core": true,
+        "checks": {
+          "https": "pass",
+          "noRedirect": "pass",
+          "challenge": "pass",
+          "resourceMetadata": "pass",
+          "issuerMetadata": "pass",
+          "pkce": "pass",
+          "dcrAdvertised": true,
+          "cimdAdvertised": true,
+          "publicRegistrationAdvertised": true,
+          "registration": "pass",
+          "pkceEnforcement": "not_tested",
+          "dcrCreation": "not_tested",
+          "corsPreflight": "not_tested",
+          "originComparison": "not_tested",
+          "claudeLogin": "not_tested",
+          "chatgptLogin": "not_tested"
+        },
+        "gaps": []
+      }
+    }
+  ]
+}

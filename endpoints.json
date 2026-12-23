@@ -1,0 +1,253 @@
+{
+  "verifiedOn": "2026-12-23",
+  "servers": [
+    {
+      "name": "Nest",
+      "url": "https://nest.scales.baby/mcp",
+      "source": "https://nest.scales.baby/",
+      "domains": [
+        "scales.baby"
+      ]
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "source": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "domains": [
+        "cloudflare.com"
+      ]
+    },
+    {
+      "name": "Linear",
+      "url": "https://mcp.linear.app/mcp",
+      "source": "https://linear.app/docs/mcp",
+      "domains": [
+        "linear.app"
+      ]
+    },
+    {
+      "name": "Sentry",
+      "url": "https://mcp.sentry.dev/mcp",
+      "source": "https://mcp.sentry.dev/",
+      "domains": [
+        "sentry.dev",
+        "sentry.io"
+      ]
+    },
+    {
+      "name": "Stripe",
+      "url": "https://mcp.stripe.com",
+      "source": "https://docs.stripe.com/mcp",
+      "domains": [
+        "stripe.com"
+      ]
+    },
+    {
+      "name": "Notion",
+      "url": "https://mcp.notion.com/mcp",
+      "source": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "domains": [
+        "notion.com",
+        "notion.so"
+      ]
+    },
+    {
+      "name": "GitHub",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "source": "https://github.com/github/github-mcp-server",
+      "domains": [
+        "githubcopilot.com",
+        "github.com"
+      ]
+    },
+    {
+      "name": "Vercel",
+      "url": "https://mcp.vercel.com",
+      "source": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "domains": [
+        "vercel.com"
+      ]
+    },
+    {
+      "name": "Supabase",
+      "url": "https://mcp.supabase.com/mcp",
+      "source": "https://github.com/supabase-community/supabase-plugin/blob/main/README.md",
+      "domains": [
+        "supabase.com"
+      ]
+    },
+    {
+      "name": "Figma",
+      "url": "https://mcp.figma.com/mcp",
+      "source": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/",
+      "domains": [
+        "figma.com"
+      ]
+    },
+    {
+      "name": "Asana",
+      "url": "https://mcp.asana.com/v2/mcp",
+      "source": "https://developers.asana.com/docs/using-asanas-mcp-server",
+      "domains": [
+        "asana.com"
+      ]
+    },
+    {
+      "name": "Atlassian",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "source": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
+      "domains": [
+        "atlassian.com"
+      ]
+    },
+    {
+      "name": "Intercom (US)",
+      "url": "https://mcp.intercom.com/mcp",
+      "source": "https://developers.intercom.com/docs/guides/mcp",
+      "domains": [
+        "intercom.com",
+        "intercom.io"
+      ]
+    },
+    {
+      "name": "PayPal",
+      "url": "https://mcp.paypal.com/http",
+      "source": "https://developer.paypal.com/ai-tools/mcp-server",
+      "domains": [
+        "paypal.com"
+      ]
+    },
+    {
+      "name": "Square",
+      "url": "https://mcp.squareup.com/mcp",
+      "source": "https://developer.squareup.com/docs/mcp",
+      "domains": [
+        "squareup.com"
+      ]
+    },
+    {
+      "name": "Webflow",
+      "url": "https://mcp.webflow.com/mcp",
+      "source": "https://developers.webflow.com/mcp/reference/getting-started",
+      "domains": [
+        "webflow.com"
+      ]
+    },
+    {
+      "name": "PostHog",
+      "url": "https://mcp.posthog.com/mcp",
+      "source": "https://posthog.com/docs/model-context-protocol",
+      "domains": [
+        "posthog.com"
+      ]
+    },
+    {
+      "name": "Neon",
+      "url": "https://mcp.neon.tech/mcp",
+      "source": "https://neon.com/docs/ai/neon-mcp-server",
+      "domains": [
+        "neon.tech",
+        "neon.com"
+      ]
+    },
+    {
+      "name": "Prisma",
+      "url": "https://mcp.prisma.io/mcp",
+      "source": "https://www.prisma.io/mcp",
+      "domains": [
+        "prisma.io"
+      ]
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/mcp?login",
+      "source": "https://huggingface.co/learn/context-course/unit2/mcp-clients",
+      "domains": [
+        "huggingface.co"
+      ]
+    },
+    {
+      "name": "Context7",
+      "url": "https://mcp.context7.com/mcp",
+      "source": "https://github.com/upstash/context7",
+      "domains": [
+        "context7.com",
+        "upstash.com"
+      ]
+    },
+    {
+      "name": "DeepWiki",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "source": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+      "domains": [
+        "deepwiki.com",
+        "devin.ai"
+      ]
+    },
+    {
+      "name": "Slack",
+      "url": "https://mcp.slack.com/mcp",
+      "source": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "domains": [
+        "slack.com"
+      ]
+    },
+    {
+      "name": "Datadog (US1)",
+      "url": "https://mcp.datadoghq.com/v1/mcp",
+      "source": "https://docs.datadoghq.com/mcp_server/",
+      "domains": [
+        "datadoghq.com"
+      ]
+    },
+    {
+      "name": "Netlify",
+      "url": "https://mcp.netlify.com/mcp",
+      "source": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/",
+      "domains": [
+        "netlify.com"
+      ]
+    },
+    {
+      "name": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "source": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "domains": [
+        "microsoft.com",
+        "microsoftonline.com"
+      ]
+    },
+    {
+      "name": "HubSpot",
+      "url": "https://mcp.hubspot.com",
+      "source": "https://developers.hubspot.com/ai-tools/mcp",
+      "domains": [
+        "hubspot.com"
+      ]
+    },
+    {
+      "name": "Box",
+      "url": "https://mcp.box.com",
+      "source": "https://developer.box.com/guides/box-mcp",
+      "domains": [
+        "box.com"
+      ]
+    },
+    {
+      "name": "ClickUp",
+      "url": "https://mcp.clickup.com/mcp",
+      "source": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
+      "domains": [
+        "clickup.com"
+      ]
+    },
+    {
+      "name": "monday.com",
+      "url": "https://mcp.monday.com/mcp",
+      "source": "https://developer.monday.com/api-reference/docs/integrate-with-monday-mcp",
+      "domains": [
+        "monday.com"
+      ]
+    }
+  ]
+}

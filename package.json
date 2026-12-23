@@ -1,0 +1,23 @@
+{
+  "name": "mcp-oauth-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Signed-out OAuth discovery results for 30 remote MCP servers, with an offline replay.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://nest.scales.baby/mcp-leaderboard/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scales-baby/mcp-oauth-benchmark.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "verify": "node publish.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "build:cli": "sh prepare.sh",
+    "test:cli": "node --test test/cli/*.test.mjs",
+    "collect": "node collect.mjs"
+  }
+}
