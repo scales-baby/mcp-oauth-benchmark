@@ -24,10 +24,10 @@ Published results are a dated record, so we do not edit a single score. A new re
 
 **In the browser:** paste the URL into the [Nest MCP Checker](https://nest.scales.baby/mcp-checker/). It runs live and gives a score out of 100. Its checklist is longer than this benchmark's, so the two scores will not match.
 
-**In the terminal:** use [mcp-connector-certifier v1.1.0](https://github.com/scales-baby/mcp-connector-certifier/releases/tag/v1.1.0) with `--summary` for the same five checks as the leaderboard. You need Node 22 or later.
+**In the terminal:** use [mcp-connector-certifier v1.2.0](https://github.com/scales-baby/mcp-connector-certifier/releases/tag/v1.2.0) with `--summary` for the same five checks as the leaderboard score. You need Node 22 or later.
 
 ```sh
-npx --yes --allow-remote=all https://github.com/scales-baby/mcp-connector-certifier/releases/download/v1.1.0/mcp-connector-certifier-1.1.0.tgz --url https://your-mcp.example.com/mcp --summary
+npx --yes --allow-remote=all https://github.com/scales-baby/mcp-connector-certifier/releases/download/v1.2.0/mcp-connector-certifier-1.2.0.tgz --url https://your-mcp.example.com/mcp --summary
 ```
 
 Keep `--allow-remote=all`. The certifier installs from a GitHub release, and npm 12 blocks installs from a URL without that flag. npm 10 and 11 accept it too.
@@ -41,7 +41,9 @@ Keep `--allow-remote=all`. The certifier installs from a GitHub release, and npm
 | 2 | Not scored |
 | 3 | The command could not run |
 
-Without `--summary`, the certifier runs its full check, which can register OAuth clients and call read-only tools. Only run that on servers you are allowed to test.
+For the directory column, use `--directory-check` instead. It is also signed out and read-only. It exits with 0 when ready, 1 when a check failed and 2 when something could not be proven.
+
+Without either flag, the certifier runs its full check, which can register OAuth clients and call read-only tools. Only run that on servers you are allowed to test.
 
 ## Change the code or docs
 
@@ -55,7 +57,7 @@ npm test
 
 On Linux you can use `sha256sum -c SHA256SUMS`.
 
-Please do not edit `benchmark-results.json`, `leaderboard-data.json` or the results table in the README by hand. They are generated from recorded observations, and CI rejects files that do not match.
+Please do not edit `benchmark-results.json`, `directory-results.json`, `leaderboard-data.json` or the results tables in the README by hand. They are generated from recorded observations, and CI rejects files that do not match.
 
 ## Keep it public
 

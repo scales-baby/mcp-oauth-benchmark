@@ -22,6 +22,9 @@ const time=v=>string(v) && new Date(v).toISOString()===v;
 const url=v=>string(v) && URL.canParse(v) && new URL(v).protocol==='https:' && !new URL(v).username;
 const status=oneOf('pass','warn','fail','blocked','na','unavailable','not_tested');
 const outcome=oneOf('pass','review','discovery_gap','incomplete','public_start','unresolved');
+const directoryReady=oneOf('ready','not-ready','incomplete','unreachable');
+const checkIds=['https','challenge','resource_metadata','server_metadata','pkce','refresh_token','registration','policy_links'];
+const checkId=oneOf(...checkIds);
 function shape(value,spec,where) {
   assert.ok(value && typeof value==='object',where+' is not an object');
   assert.deepEqual(Object.keys(value).sort(),Object.keys(spec).sort(),where+' has different fields');
@@ -30,7 +33,8 @@ function shape(value,spec,where) {
 
 test('every file matches SHA256SUMS',()=>{
   const lines=read('SHA256SUMS').trim().split('\n').map(l=>l.split('  '));
-  assert.deepEqual(lines.map(l=>l[1]).sort(),['STATE-OF-REMOTE-MCP-2026.md','benchmark-results.json','collect.mjs','endpoints.json',
+  assert.deepEqual(lines.map(l=>l[1]).sort(),['STATE-OF-REMOTE-MCP-2026.md','benchmark-results.json','collect-directory.mjs','collect.mjs',
+    'directory-guard.mjs','directory-results.json','endpoints.json',
     'findings.html','leaderboard-data.json','policy.mjs','public-only.mjs'].sort());
   for(const [digest,file] of lines) assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),digest,file);
 });
@@ -46,7 +50,9 @@ test('leaderboard entries match the schema',()=>{
     shape(e,{id:string,name:string,url,source:url,checkedAt:time,http:maybe(count),error:maybe(string),outcome,
       score:maybe(oneOf(0,1,2,3,4,5)),maxScore:oneOf(5),coreDiscovery:maybe(bool),resource:status,issuer:status,
       s256:maybe(bool),dcr:maybe(bool),cimd:maybe(bool),allowOrigin:maybe(oneOf('*','null','specific')),
-      gaps:list(string),exclusions:list(string)},e.name);
+      gaps:list(string),exclusions:list(string),directoryReady,directoryCheck:v=>!!v},e.name);
+    shape(e.directoryCheck,{checkedOn:oneOf('2026-12-24'),checkedAt:time,passed:count,failed:count,warnings:count,blocked:count,notApplicable:count,
+      failedChecks:list(checkId),warningChecks:list(checkId),blockedChecks:list(checkId)},e.name+' directoryCheck');
     assert.equal(e.outcome==='pass',e.score===5,e.name);
     if(e.http!==401) assert.equal(e.score,null,e.name+' was scored without a 401');
   }
@@ -78,21 +84,23 @@ test('README rows and headline counts match the leaderboard data',()=>{
   for(const e of board.entries) {
     const row=table.filter(r=>r[0].startsWith(`[${e.name}](${e.source})`));
     assert.equal(row.length,1,e.name);
-    assert.deepEqual(row[0].slice(1,6),[e.score===null?'Not scored':e.score+'/5',String(e.http??e.error),yn(e.s256),yn(e.dcr),yn(e.cimd)],e.name);
+    assert.deepEqual(row[0].slice(1,8),[e.score===null?'Not scored':e.score+'/5','`'+e.directoryReady+'`',
+      [e.directoryCheck.passed,e.directoryCheck.failed,e.directoryCheck.warnings].join(' / '),String(e.http??e.error),yn(e.s256),yn(e.dcr),yn(e.cimd)],e.name);
     assert.equal(row[0][0].includes('Built by us'),e.name==='Nest',e.name);
   }
   const asked=board.entries.filter(e=>e.http===401);
   assert.ok(readme.includes(`| Asked for sign-in with a 401 | ${asked.length} of ${board.entries.length} |`));
   assert.ok(readme.includes(`discovery checks** | **${asked.filter(e=>e.score===5).length} of ${asked.length}** |`));
   assert.ok(readme.includes(`| Listed PKCE S256 | ${asked.filter(e=>e.s256).length} of ${asked.length} |`));
+  assert.ok(readme.includes(`readiness check** | **${board.entries.filter(e=>e.directoryReady==='ready').length} of ${board.entries.length}** |`));
 });
 
 test('local links in the docs resolve and no file holds a token or an em dash',()=>{
-  for(const doc of ['README.md','STATE-OF-REMOTE-MCP-2026.md'])
+  for(const doc of ['README.md','CONTRIBUTING.md','STATE-OF-REMOTE-MCP-2026.md'])
     for(const [,target] of read(doc).matchAll(/\]\((?!https:)([^)#]+)[^)]*\)/g)) assert.ok(readFileSync(target).length,doc+' links to '+target);
   const files=readdirSync('.',{recursive:true,withFileTypes:true})
     .filter(f=>f.isFile()).map(f=>(f.parentPath+'/'+f.name).replaceAll('\\','/').replace(/^\.\//,''))
-    .filter(f=>!/^(?:\.git|\.certifier|\.run-[^/]+|node_modules)\//.test(f) && !f.endsWith('.DS_Store'));
+    .filter(f=>!/^(?:\.git|\.certifier(?:-v[\d.]+)?|\.run-[^/]+|node_modules)\//.test(f) && !f.endsWith('.DS_Store'));
   assert.ok(files.length>=15);
   for(const f of files) assert.doesNotMatch(read(f),/\u2014|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|sk-[A-Za-z0-9_-]{20,}|eyJ[\w-]{20,}\.|-----BEGIN [A-Z ]*PRIVATE KEY/,f);
 });

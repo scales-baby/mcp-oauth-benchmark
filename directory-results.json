@@ -1,0 +1,2719 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-24",
+  "timeZone": "UTC+8",
+  "startedAt": "2026-12-23T19:59:48.110Z",
+  "finishedAt": "2026-12-23T20:01:54.229Z",
+  "certifier": {
+    "repository": "https://github.com/scales-baby/mcp-connector-certifier",
+    "version": "1.2.0",
+    "commit": "dfd021d02e847ffdac850d45b69b8815c3d83637",
+    "tarball": "https://github.com/scales-baby/mcp-connector-certifier/releases/download/v1.2.0/mcp-connector-certifier-1.2.0.tgz",
+    "tarballSha256": "22191a512b9cb4aabda3c96bdd222ab6f9af00372689ed832f6210fb8a32838c",
+    "hashes": {
+      "dist/cli.js": "a37221aa5e67702d0014fe67c2a40f17893b490be4f0a63f20f6174498de49f5",
+      "dist/certifier.js": "f4987aad86d61b78447c600b887c2cf9281c7bc2a8407a5af01d4e882fe91b3b",
+      "dist/directory.js": "0f45de10a1f18764d4ba030f66450a11046e707f18db30a735e1bfc6e237a704",
+      "dist/discovery.js": "f4e3978192c5c4309fe87d9af29b8214acdaea2b9dd9c100fa00a2ffd6b9b9f2",
+      "dist/rules.js": "577736982af72569c12e1d02ce0e0af9dff25a0bbdcf8e012917115d88d3a578"
+    },
+    "flags": [
+      "--directory-check",
+      "--no-badge",
+      "--json"
+    ],
+    "node": "v26.10.0",
+    "limits": {
+      "intervalMs": 1100,
+      "requestMs": 10000,
+      "endpointMs": 85000,
+      "maxPosts": 2,
+      "maxGets": 6,
+      "retries": 0
+    },
+    "engine": {
+      "endpoints.json": "cfb5efeb7ff8440d691dcb71b6b4d5cc952b69d783a37aed08885eb72cc0ed2c",
+      "collect-directory.mjs": "2d3e755f7c146fbf09db68257ea1010622d1fcb82b96dfc6d4a41b8747903c7c",
+      "directory-guard.mjs": "540de8a91712fb67444175f287398a59582bce24e416e112d8ca1c8df25a5870"
+    }
+  },
+  "profile": {
+    "id": "directory-check-v1.2.0",
+    "statuses": {
+      "ready": "The certifier reported ready. No check failed or was blocked. Warnings are allowed.",
+      "not-ready": "The server answered and at least one check failed.",
+      "incomplete": "Nothing failed, but a check was blocked, so the certifier did not report ready. Also used if a metadata lookup was cut short by a timeout, rate limit, server error or our request guard.",
+      "unreachable": "No MCP server answered at the documented URL. No reply, or HTTP 404, 410, 429 or 5xx."
+    },
+    "denominator": "All listed servers, including those that start without sign-in.",
+    "interpretation": "Automated signed-out discovery only. Ready is not approval, and not-ready does not mean the directory would refuse or has refused the server."
+  },
+  "summary": {
+    "total": 30,
+    "ready": 21,
+    "notReady": 7,
+    "incomplete": 1,
+    "unreachable": 1,
+    "readyWithoutSignIn": 2,
+    "failedChecks": [
+      {
+        "id": "registration",
+        "count": 5
+      },
+      {
+        "id": "refresh_token",
+        "count": 2
+      },
+      {
+        "id": "resource_metadata",
+        "count": 1
+      }
+    ],
+    "warningChecks": [
+      {
+        "id": "policy_links",
+        "count": 28
+      },
+      {
+        "id": "server_metadata",
+        "count": 8
+      },
+      {
+        "id": "pkce",
+        "count": 2
+      },
+      {
+        "id": "resource_metadata",
+        "count": 1
+      }
+    ],
+    "posts": 31,
+    "metadataGets": 60
+  },
+  "interpretation": {
+    "tool": "Counts, statuses and details exactly as certifier v1.2.0 printed them. A detail can quote a public metadata value.",
+    "blocked": "Requests our guard refused to send. Different from tool.blocked, which counts checks the certifier could not run.",
+    "traffic": "The unmodified release with a guard around fetch. One signed-out initialize, one server/discover if that gets no 401, redirect or MCP result, then public metadata GETs. No sign-in, client registration, tool calls, redirects or retries."
+  },
+  "observations": [
+    {
+      "name": "Nest",
+      "url": "https://nest.scales.baby/mcp",
+      "source": "https://nest.scales.baby/",
+      "startedAt": "2026-12-23T19:59:48.110Z",
+      "finishedAt": "2026-12-23T19:59:50.745Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://nest.scales.baby/mcp",
+          "at": "2026-12-23T19:59:48.254Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 193
+        },
+        {
+          "method": "GET",
+          "url": "https://nest.scales.baby/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T19:59:49.550Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 41
+        },
+        {
+          "method": "GET",
+          "url": "https://nest.scales.baby/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T19:59:50.694Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 36
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://nest.scales.baby"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://nest.scales.baby/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://nest.scales.baby/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://nest.scales.baby"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found resource_documentation, service_documentation. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "source": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "startedAt": "2026-12-23T19:59:51.848Z",
+      "finishedAt": "2026-12-23T19:59:54.322Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.cloudflare.com/mcp",
+          "at": "2026-12-23T19:59:51.981Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 89
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T19:59:53.174Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 20
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.cloudflare.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T19:59:54.297Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 19
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.cloudflare.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.cloudflare.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.cloudflare.com"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Linear",
+      "url": "https://mcp.linear.app/mcp",
+      "source": "https://linear.app/docs/mcp",
+      "startedAt": "2026-12-23T19:59:55.425Z",
+      "finishedAt": "2026-12-23T19:59:57.888Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.linear.app/mcp",
+          "at": "2026-12-23T19:59:55.560Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 82
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.linear.app/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T19:59:56.746Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 15
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.linear.app/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T19:59:57.865Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 18
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.linear.app"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.linear.app/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.linear.app/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.linear.app"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Sentry",
+      "url": "https://mcp.sentry.dev/mcp",
+      "source": "https://mcp.sentry.dev/",
+      "startedAt": "2026-12-23T19:59:58.988Z",
+      "finishedAt": "2026-12-23T20:00:01.572Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.sentry.dev/mcp",
+          "at": "2026-12-23T19:59:59.124Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 174
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.sentry.dev/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:00:00.402Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 32
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.sentry.dev/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:01.537Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 30
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.sentry.dev"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.sentry.dev/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.sentry.dev/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.sentry.dev"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Stripe",
+      "url": "https://mcp.stripe.com",
+      "source": "https://docs.stripe.com/mcp",
+      "startedAt": "2026-12-23T20:00:02.674Z",
+      "finishedAt": "2026-12-23T20:00:05.535Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.stripe.com/",
+          "at": "2026-12-23T20:00:02.810Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 265
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.stripe.com/.well-known/oauth-protected-resource",
+          "at": "2026-12-23T20:00:04.179Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 10
+        },
+        {
+          "method": "GET",
+          "url": "https://access.stripe.com/.well-known/oauth-authorization-server/mcp",
+          "at": "2026-12-23T20:00:05.292Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 238
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.stripe.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.stripe.com/.well-known/oauth-protected-resource"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.stripe.com"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://access.stripe.com/mcp"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Notion",
+      "url": "https://mcp.notion.com/mcp",
+      "source": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "startedAt": "2026-12-23T20:00:06.638Z",
+      "finishedAt": "2026-12-23T20:00:09.118Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.notion.com/mcp",
+          "at": "2026-12-23T20:00:06.770Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 91
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.notion.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:00:07.964Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 21
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.notion.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:09.088Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 25
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.notion.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.notion.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.notion.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.notion.com"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "source": "https://github.com/github/github-mcp-server",
+      "startedAt": "2026-12-23T20:00:10.221Z",
+      "finishedAt": "2026-12-23T20:00:13.698Z",
+      "exitCode": 1,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://api.githubcopilot.com/mcp/",
+          "at": "2026-12-23T20:00:10.355Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 802
+        },
+        {
+          "method": "GET",
+          "url": "https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp/",
+          "at": "2026-12-23T20:00:12.261Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 270
+        },
+        {
+          "method": "GET",
+          "url": "https://github.com/.well-known/oauth-authorization-server/login/oauth",
+          "at": "2026-12-23T20:00:13.633Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 60
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": false,
+        "passed": 5,
+        "failed": 1,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://api.githubcopilot.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp/"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://api.githubcopilot.com/mcp/"
+          },
+          {
+            "id": "server_metadata",
+            "status": "warn",
+            "detail": "public clients (auth method none) are not listed, and Claude registers as one"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "fail",
+            "detail": "registration_endpoint is missing, and client ID metadata documents are not fully offered. Claude can then only sign in with a client you give Anthropic in the developer portal"
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "not-ready"
+    },
+    {
+      "name": "Vercel",
+      "url": "https://mcp.vercel.com",
+      "source": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "startedAt": "2026-12-23T20:00:14.801Z",
+      "finishedAt": "2026-12-23T20:00:17.618Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.vercel.com/",
+          "at": "2026-12-23T20:00:14.937Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 319
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.vercel.com/.well-known/oauth-protected-resource",
+          "at": "2026-12-23T20:00:16.360Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 18
+        },
+        {
+          "method": "GET",
+          "url": "https://vercel.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:17.482Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 131
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.vercel.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.vercel.com/.well-known/oauth-protected-resource"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.vercel.com/"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://vercel.com"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found resource_documentation. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Supabase",
+      "url": "https://mcp.supabase.com/mcp",
+      "source": "https://github.com/supabase-community/supabase-plugin/blob/main/README.md",
+      "startedAt": "2026-12-23T20:00:18.721Z",
+      "finishedAt": "2026-12-23T20:00:21.324Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.supabase.com/mcp",
+          "at": "2026-12-23T20:00:18.857Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 88
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.supabase.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:00:20.049Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 98
+        },
+        {
+          "method": "GET",
+          "url": "https://api.supabase.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:21.250Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 69
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 5,
+        "failed": 0,
+        "warnings": 3,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.supabase.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.supabase.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.supabase.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "warn",
+            "detail": "public clients (auth method none) are not listed, and Claude registers as one"
+          },
+          {
+            "id": "pkce",
+            "status": "warn",
+            "detail": "the weaker plain method is also listed"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found resource_documentation. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Figma",
+      "url": "https://mcp.figma.com/mcp",
+      "source": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/",
+      "startedAt": "2026-12-23T20:00:22.428Z",
+      "finishedAt": "2026-12-23T20:00:25.475Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.figma.com/mcp",
+          "at": "2026-12-23T20:00:22.562Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 267
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.figma.com/.well-known/oauth-protected-resource",
+          "at": "2026-12-23T20:00:23.935Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 188
+        },
+        {
+          "method": "GET",
+          "url": "https://api.figma.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:25.226Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 245
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 6,
+        "failed": 0,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.figma.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.figma.com/.well-known/oauth-protected-resource"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.figma.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "warn",
+            "detail": "public clients (auth method none) are not listed, and Claude registers as one"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found resource_documentation. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Asana",
+      "url": "https://mcp.asana.com/v2/mcp",
+      "source": "https://developers.asana.com/docs/using-asanas-mcp-server",
+      "startedAt": "2026-12-23T20:00:26.578Z",
+      "finishedAt": "2026-12-23T20:00:30.230Z",
+      "exitCode": 1,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.asana.com/v2/mcp",
+          "at": "2026-12-23T20:00:26.713Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 329
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.asana.com/.well-known/oauth-protected-resource/v2",
+          "at": "2026-12-23T20:00:28.146Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 686
+        },
+        {
+          "method": "GET",
+          "url": "https://app.asana.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:29.934Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 291
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": false,
+        "passed": 5,
+        "failed": 1,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.asana.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.asana.com/.well-known/oauth-protected-resource/v2"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.asana.com/v2/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "warn",
+            "detail": "public clients (auth method none) are not listed, and Claude registers as one"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "fail",
+            "detail": "registration_endpoint is missing, and client ID metadata documents are not fully offered. Claude can then only sign in with a client you give Anthropic in the developer portal"
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found resource_documentation. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "not-ready"
+    },
+    {
+      "name": "Atlassian",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "source": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
+      "startedAt": "2026-12-23T20:00:31.333Z",
+      "finishedAt": "2026-12-23T20:00:34.033Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.atlassian.com/v2/mcp",
+          "at": "2026-12-23T20:00:31.467Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 85
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp",
+          "at": "2026-12-23T20:00:32.656Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 23
+        },
+        {
+          "method": "GET",
+          "url": "https://auth.atlassian.com/.well-known/oauth-authorization-server/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3",
+          "at": "2026-12-23T20:00:33.782Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 245
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.atlassian.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.atlassian.com/.well-known/oauth-protected-resource/v2/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.atlassian.com/v2/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found resource_documentation. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Intercom (US)",
+      "url": "https://mcp.intercom.com/mcp",
+      "source": "https://developers.intercom.com/docs/guides/mcp",
+      "startedAt": "2026-12-23T20:00:35.134Z",
+      "finishedAt": "2026-12-23T20:00:37.609Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.intercom.com/mcp",
+          "at": "2026-12-23T20:00:35.268Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 96
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.intercom.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:00:36.468Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 19
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.intercom.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:37.590Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 15
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.intercom.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.intercom.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.intercom.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.intercom.com"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "PayPal",
+      "url": "https://mcp.paypal.com/http",
+      "source": "https://developer.paypal.com/ai-tools/mcp-server",
+      "startedAt": "2026-12-23T20:00:38.712Z",
+      "finishedAt": "2026-12-23T20:00:42.974Z",
+      "exitCode": 1,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.paypal.com/http",
+          "at": "2026-12-23T20:00:38.846Z",
+          "status": 404,
+          "error": null,
+          "elapsedMs": 679
+        },
+        {
+          "method": "POST",
+          "rpc": "server/discover",
+          "url": "https://mcp.paypal.com/http",
+          "at": "2026-12-23T20:00:40.629Z",
+          "status": 404,
+          "error": null,
+          "elapsedMs": 43
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.paypal.com/.well-known/oauth-protected-resource/http",
+          "at": "2026-12-23T20:00:41.773Z",
+          "status": 404,
+          "error": null,
+          "elapsedMs": 46
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.paypal.com/.well-known/oauth-protected-resource",
+          "at": "2026-12-23T20:00:42.920Z",
+          "status": 404,
+          "error": null,
+          "elapsedMs": 49
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": false,
+        "passed": 1,
+        "failed": 2,
+        "warnings": 1,
+        "blocked": 4,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.paypal.com"
+          },
+          {
+            "id": "challenge",
+            "status": "fail",
+            "detail": "HTTP 404, expected 401"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "fail",
+            "detail": "No protected resource metadata at /.well-known/oauth-protected-resource/http or /.well-known/oauth-protected-resource"
+          },
+          {
+            "id": "server_metadata",
+            "status": "blocked",
+            "detail": "No authorization server to look up"
+          },
+          {
+            "id": "pkce",
+            "status": "blocked",
+            "detail": "No authorization server metadata"
+          },
+          {
+            "id": "refresh_token",
+            "status": "blocked",
+            "detail": "No authorization server metadata"
+          },
+          {
+            "id": "registration",
+            "status": "blocked",
+            "detail": "No authorization server metadata"
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "unreachable"
+    },
+    {
+      "name": "Square",
+      "url": "https://mcp.squareup.com/mcp",
+      "source": "https://developer.squareup.com/docs/mcp",
+      "startedAt": "2026-12-23T20:00:44.076Z",
+      "finishedAt": "2026-12-23T20:00:46.737Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.squareup.com/mcp",
+          "at": "2026-12-23T20:00:44.210Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 265
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.squareup.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:00:45.580Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 29
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.squareup.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:46.711Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 21
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.squareup.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.squareup.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.squareup.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.squareup.com"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Webflow",
+      "url": "https://mcp.webflow.com/mcp",
+      "source": "https://developers.webflow.com/mcp/reference/getting-started",
+      "startedAt": "2026-12-23T20:00:47.840Z",
+      "finishedAt": "2026-12-23T20:00:50.315Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.webflow.com/mcp",
+          "at": "2026-12-23T20:00:47.974Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 88
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.webflow.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:00:49.166Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 20
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.webflow.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:50.288Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 21
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 6,
+        "failed": 0,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.webflow.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.webflow.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.webflow.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.webflow.com"
+          },
+          {
+            "id": "pkce",
+            "status": "warn",
+            "detail": "the weaker plain method is also listed"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "PostHog",
+      "url": "https://mcp.posthog.com/mcp",
+      "source": "https://posthog.com/docs/model-context-protocol",
+      "startedAt": "2026-12-23T20:00:51.417Z",
+      "finishedAt": "2026-12-23T20:00:53.956Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.posthog.com/mcp",
+          "at": "2026-12-23T20:00:51.553Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 92
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.posthog.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:00:52.750Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 30
+        },
+        {
+          "method": "GET",
+          "url": "https://oauth.posthog.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:53.882Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 69
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.posthog.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.posthog.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.posthog.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://oauth.posthog.com"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Neon",
+      "url": "https://mcp.neon.tech/mcp",
+      "source": "https://neon.com/docs/ai/neon-mcp-server",
+      "startedAt": "2026-12-23T20:00:55.059Z",
+      "finishedAt": "2026-12-23T20:00:58.251Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.neon.tech/mcp",
+          "at": "2026-12-23T20:00:55.192Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 316
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.neon.tech/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:00:56.612Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 265
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.neon.tech/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:00:57.978Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 267
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.neon.tech"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.neon.tech/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.neon.tech/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.neon.tech"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found resource_documentation. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Prisma",
+      "url": "https://mcp.prisma.io/mcp",
+      "source": "https://www.prisma.io/mcp",
+      "startedAt": "2026-12-23T20:00:59.353Z",
+      "finishedAt": "2026-12-23T20:01:03.411Z",
+      "exitCode": 1,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.prisma.io/mcp",
+          "at": "2026-12-23T20:00:59.486Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 753
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.prisma.io/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:01:01.343Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 237
+        },
+        {
+          "method": "GET",
+          "url": "https://auth.prisma.io/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:01:02.683Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 722
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": false,
+        "passed": 6,
+        "failed": 1,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.prisma.io"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.prisma.io/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.prisma.io/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://auth.prisma.io"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "fail",
+            "detail": "the refresh_token grant is not listed, so people may have to sign in again when a token expires"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "not-ready"
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/mcp?login",
+      "source": "https://huggingface.co/learn/context-course/unit2/mcp-clients",
+      "startedAt": "2026-12-23T20:01:04.513Z",
+      "finishedAt": "2026-12-23T20:01:07.654Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://huggingface.co/mcp?login",
+          "at": "2026-12-23T20:01:04.656Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 312
+        },
+        {
+          "method": "GET",
+          "url": "https://huggingface.co/.well-known/oauth-protected-resource/mcp?login",
+          "at": "2026-12-23T20:01:06.072Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 240
+        },
+        {
+          "method": "GET",
+          "url": "https://huggingface.co/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:01:07.416Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 233
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 6,
+        "failed": 0,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://huggingface.co"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://huggingface.co/.well-known/oauth-protected-resource/mcp?login"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://huggingface.co/mcp?login"
+          },
+          {
+            "id": "server_metadata",
+            "status": "warn",
+            "detail": "public clients (auth method none) are not listed, and Claude registers as one"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Context7",
+      "url": "https://mcp.context7.com/mcp",
+      "source": "https://github.com/upstash/context7",
+      "startedAt": "2026-12-23T20:01:08.756Z",
+      "finishedAt": "2026-12-23T20:01:12.219Z",
+      "exitCode": 2,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.context7.com/mcp",
+          "at": "2026-12-23T20:01:08.893Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 783
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.context7.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:01:10.780Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 245
+        },
+        {
+          "method": "GET",
+          "url": "https://clerk.context7.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:01:12.126Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 87
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": false,
+        "passed": 5,
+        "failed": 0,
+        "warnings": 2,
+        "blocked": 1,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.context7.com"
+          },
+          {
+            "id": "challenge",
+            "status": "blocked",
+            "detail": "The server starts without sign-in but has sign-in metadata. This check calls no tools, so run the full check to see whether protected tools answer 401."
+          },
+          {
+            "id": "resource_metadata",
+            "status": "warn",
+            "detail": "2 authorization servers are listed, and Claude only uses the first"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://clerk.context7.com"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "incomplete"
+    },
+    {
+      "name": "DeepWiki",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "source": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+      "startedAt": "2026-12-23T20:01:13.321Z",
+      "finishedAt": "2026-12-23T20:01:16.976Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.deepwiki.com/mcp",
+          "at": "2026-12-23T20:01:13.457Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 849
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.deepwiki.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:01:15.413Z",
+          "status": 404,
+          "error": null,
+          "elapsedMs": 237
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.deepwiki.com/.well-known/oauth-protected-resource",
+          "at": "2026-12-23T20:01:16.753Z",
+          "status": 404,
+          "error": null,
+          "elapsedMs": 218
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 1,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 6,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.deepwiki.com"
+          },
+          {
+            "id": "challenge",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "server_metadata",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "pkce",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "refresh_token",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "registration",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Slack",
+      "url": "https://mcp.slack.com/mcp",
+      "source": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "startedAt": "2026-12-23T20:01:18.079Z",
+      "finishedAt": "2026-12-23T20:01:21.223Z",
+      "exitCode": 1,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.slack.com/mcp",
+          "at": "2026-12-23T20:01:18.236Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 306
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.slack.com/.well-known/oauth-protected-resource",
+          "at": "2026-12-23T20:01:19.646Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 236
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.slack.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:01:20.986Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 230
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": false,
+        "passed": 4,
+        "failed": 2,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.slack.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.slack.com/.well-known/oauth-protected-resource"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "fail",
+            "detail": "/.well-known/oauth-protected-resource says resource is https://mcp.slack.com, expected https://mcp.slack.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "warn",
+            "detail": "public clients (auth method none) are not listed, and Claude registers as one"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "fail",
+            "detail": "registration_endpoint is missing, and client ID metadata documents are not fully offered. Claude can then only sign in with a client you give Anthropic in the developer portal"
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found resource_documentation. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "not-ready"
+    },
+    {
+      "name": "Datadog (US1)",
+      "url": "https://mcp.datadoghq.com/v1/mcp",
+      "source": "https://docs.datadoghq.com/mcp_server/",
+      "startedAt": "2026-12-23T20:01:22.325Z",
+      "finishedAt": "2026-12-23T20:01:25.977Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.datadoghq.com/v1/mcp",
+          "at": "2026-12-23T20:01:22.463Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 787
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.datadoghq.com/.well-known/oauth-protected-resource/v1/mcp",
+          "at": "2026-12-23T20:01:24.355Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 253
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.datadoghq.com/.well-known/oauth-authorization-server/v1/mcp",
+          "at": "2026-12-23T20:01:25.712Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 257
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.datadoghq.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.datadoghq.com/.well-known/oauth-protected-resource/v1/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.datadoghq.com/v1/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.datadoghq.com/v1/mcp"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Netlify",
+      "url": "https://mcp.netlify.com/mcp",
+      "source": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/",
+      "startedAt": "2026-12-23T20:01:27.080Z",
+      "finishedAt": "2026-12-23T20:01:30.610Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.netlify.com/mcp",
+          "at": "2026-12-23T20:01:27.225Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 645
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.netlify.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:01:28.973Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 297
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.netlify.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:01:30.373Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 230
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.netlify.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.netlify.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.netlify.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.netlify.com"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "source": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "startedAt": "2026-12-23T20:01:31.712Z",
+      "finishedAt": "2026-12-23T20:01:34.758Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://learn.microsoft.com/api/mcp",
+          "at": "2026-12-23T20:01:31.853Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 288
+        },
+        {
+          "method": "GET",
+          "url": "https://learn.microsoft.com/.well-known/oauth-protected-resource/api/mcp",
+          "at": "2026-12-23T20:01:33.247Z",
+          "status": 302,
+          "error": null,
+          "elapsedMs": 196
+        },
+        {
+          "method": "GET",
+          "url": "https://learn.microsoft.com/.well-known/oauth-protected-resource",
+          "at": "2026-12-23T20:01:34.545Z",
+          "status": 302,
+          "error": null,
+          "elapsedMs": 208
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 1,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 6,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://learn.microsoft.com"
+          },
+          {
+            "id": "challenge",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "server_metadata",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "pkce",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "refresh_token",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "registration",
+            "status": "na",
+            "detail": "The server starts without sign-in and has no OAuth metadata, which the directory accepts for public data"
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    },
+    {
+      "name": "HubSpot",
+      "url": "https://mcp.hubspot.com",
+      "source": "https://developers.hubspot.com/ai-tools/mcp",
+      "startedAt": "2026-12-23T20:01:35.861Z",
+      "finishedAt": "2026-12-23T20:01:39.822Z",
+      "exitCode": 1,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.hubspot.com/",
+          "at": "2026-12-23T20:01:36.010Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 376
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.hubspot.com/.well-known/oauth-protected-resource",
+          "at": "2026-12-23T20:01:37.490Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 971
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.hubspot.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:01:39.564Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 253
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": false,
+        "passed": 5,
+        "failed": 1,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.hubspot.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.hubspot.com/.well-known/oauth-protected-resource"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.hubspot.com"
+          },
+          {
+            "id": "server_metadata",
+            "status": "warn",
+            "detail": "public clients (auth method none) are not listed, and Claude registers as one"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "fail",
+            "detail": "registration_endpoint is missing, and client ID metadata documents are not fully offered. Claude can then only sign in with a client you give Anthropic in the developer portal"
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found resource_documentation, service_documentation. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "not-ready"
+    },
+    {
+      "name": "Box",
+      "url": "https://mcp.box.com",
+      "source": "https://developer.box.com/guides/box-mcp",
+      "startedAt": "2026-12-23T20:01:40.925Z",
+      "finishedAt": "2026-12-23T20:01:45.251Z",
+      "exitCode": 1,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.box.com/",
+          "at": "2026-12-23T20:01:41.061Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 833
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.box.com/.well-known/oauth-protected-resource",
+          "at": "2026-12-23T20:01:42.997Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 819
+        },
+        {
+          "method": "GET",
+          "url": "https://api.box.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:01:44.920Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 323
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": false,
+        "passed": 6,
+        "failed": 1,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.box.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.box.com/.well-known/oauth-protected-resource"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.box.com"
+          },
+          {
+            "id": "server_metadata",
+            "status": "warn",
+            "detail": "public clients (auth method none) are not listed, and Claude registers as one"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "fail",
+            "detail": "registration_endpoint is missing, and client ID metadata documents are not fully offered. Claude can then only sign in with a client you give Anthropic in the developer portal"
+          },
+          {
+            "id": "policy_links",
+            "status": "pass",
+            "detail": "Privacy policy and documentation are linked. The submission form also asks for a support contact."
+          }
+        ]
+      },
+      "directoryReady": "not-ready"
+    },
+    {
+      "name": "ClickUp",
+      "url": "https://mcp.clickup.com/mcp",
+      "source": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
+      "startedAt": "2026-12-23T20:01:46.353Z",
+      "finishedAt": "2026-12-23T20:01:49.945Z",
+      "exitCode": 1,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.clickup.com/mcp",
+          "at": "2026-12-23T20:01:46.569Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 722
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.clickup.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:01:48.396Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 219
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.clickup.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-23T20:01:49.718Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 220
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": false,
+        "passed": 6,
+        "failed": 1,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.clickup.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.clickup.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.clickup.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://mcp.clickup.com"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "fail",
+            "detail": "the refresh_token grant is not listed, so people may have to sign in again when a token expires"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "not-ready"
+    },
+    {
+      "name": "monday.com",
+      "url": "https://mcp.monday.com/mcp",
+      "source": "https://developer.monday.com/api-reference/docs/integrate-with-monday-mcp",
+      "startedAt": "2026-12-23T20:01:51.046Z",
+      "finishedAt": "2026-12-23T20:01:54.229Z",
+      "exitCode": 0,
+      "requests": [
+        {
+          "method": "POST",
+          "rpc": "initialize",
+          "url": "https://mcp.monday.com/mcp",
+          "at": "2026-12-23T20:01:51.183Z",
+          "status": 401,
+          "error": null,
+          "elapsedMs": 356
+        },
+        {
+          "method": "GET",
+          "url": "https://mcp.monday.com/.well-known/oauth-protected-resource/mcp",
+          "at": "2026-12-23T20:01:52.644Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 271
+        },
+        {
+          "method": "GET",
+          "url": "https://auth.monday.com/.well-known/oauth-authorization-server/mcp",
+          "at": "2026-12-23T20:01:54.017Z",
+          "status": 200,
+          "error": null,
+          "elapsedMs": 206
+        }
+      ],
+      "blocked": [],
+      "tool": {
+        "ready": true,
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "checks": [
+          {
+            "id": "https",
+            "status": "pass",
+            "detail": "https://mcp.monday.com"
+          },
+          {
+            "id": "challenge",
+            "status": "pass",
+            "detail": "HTTP 401 with resource_metadata https://mcp.monday.com/.well-known/oauth-protected-resource/mcp"
+          },
+          {
+            "id": "resource_metadata",
+            "status": "pass",
+            "detail": "resource is https://mcp.monday.com/mcp"
+          },
+          {
+            "id": "server_metadata",
+            "status": "pass",
+            "detail": "Issuer https://auth.monday.com/mcp"
+          },
+          {
+            "id": "pkce",
+            "status": "pass",
+            "detail": "S256 only"
+          },
+          {
+            "id": "refresh_token",
+            "status": "pass",
+            "detail": "Listed in grant_types_supported"
+          },
+          {
+            "id": "registration",
+            "status": "pass",
+            "detail": "Dynamic client registration (RFC 7591) is advertised. It was not called."
+          },
+          {
+            "id": "policy_links",
+            "status": "warn",
+            "detail": "Found none. Missing: a privacy policy link (resource_policy_uri, op_policy_uri, policy_uri) and a documentation link (resource_documentation, service_documentation, client_uri). The submission form asks for your privacy policy, documentation and support contact, so have them ready"
+          }
+        ]
+      },
+      "directoryReady": "ready"
+    }
+  ]
+}

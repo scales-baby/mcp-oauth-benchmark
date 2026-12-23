@@ -1,3 +1,4 @@
+import {counts} from './directory.mjs';
 const md=s=>s.trim().replaceAll('~',String.fromCharCode(96))+'\n';
 const label={
   public_client:'Public client method absent',
@@ -71,7 +72,7 @@ ${names(rows)}.
 ${action[id]||'Review the corresponding document against the linked MCP discovery rules before making a change.'}`;
   }).join('\n\n');
 }
-export function report(data){
+export function report(data,directory){
   const {summary:s,certifier:c,observations:rows,links:l}=data;
   const h=s.inChallengeCohort;
   const nest=rows.find(r=>r.name==='Nest');
@@ -90,6 +91,8 @@ export function report(data){
 PKCE was easy to find. ${h.s256} of ${s.challenged} issuer documents listed S256. Client setup was less consistent. ${h.automatic} advertised an automatic registration route. The rest may require a client ID from the provider.
 
 We build Nest and maintain the [certifier](${c.repository}/tree/${c.commit}). Nest used the same profile and scored **${nest.analysis.score??'unscored'}${nest.analysis.score===null?'':'/5'}**. ${nest.authorization?.dcr?'Its issuer advertised dynamic registration. ':''}We did not create a client.
+
+**Directory readiness is a separate run.** On ${directory.checkedOn} (${directory.timeZone}) we ran certifier v${directory.certifier.version} with ~--directory-check~ against the same URLs, and ${directory.summary.ready} of ${directory.summary.total} came back ready. The results and limits are in the [README](README.md#directory-readiness). Everything below describes the earlier OAuth run only.
 
 ## What can a signed-out client learn?
 
@@ -162,7 +165,7 @@ The badge endpoint serves an SVG. A displayed score is supplied by the maintaine
 }
 
 // Summary block for the top of README.md, so its numbers cannot drift from the data.
-export function readmeSummary({summary:s,observations:rows}) {
+export function readmeSummary({summary:s,observations:rows},directory) {
   const h=s.inChallengeCohort;
   const order=['pass','review','discovery_gap','incomplete','public_start','unresolved'];
   const sorted=rows.slice().sort((x,y)=>(y.analysis.score??-1)-(x.analysis.score??-1) ||
@@ -170,10 +173,11 @@ export function readmeSummary({summary:s,observations:rows}) {
   const why={public_start:'Starts without sign-in'};
   const seen={public_client:'Does not list public clients (`none`)',registration:'No automatic client setup listed',
     pkce_extra:'Also lists `plain`',refresh:'No `refresh_token` grant listed',resource_mismatch:'Resource URL differs from the one we used',no_answer:'No answer'};
-  const line=({name,source,requests,exclusions,analysis:a,authorization:d})=>{
+  const line=({name,url,source,requests,exclusions,analysis:a,authorization:d})=>{
     why.incomplete=exclusions.length?'Our request filter blocked a metadata link, so no score':'Metadata lookup did not complete, so no score';
     const note=a.gaps.map(g=>seen[g]||label[g]||g.replace('http_','HTTP ')).join('. ')||why[a.outcome]||'';
-    return `| [${name}](${source})${name==='Nest'?' (**Built by us**)':''} | ${a.score===null?'Not scored':a.score+'/5'} | ${requests[0].status??requests[0].error} | ${yn(d?.pkceS256)} | ${yn(d?.dcr)} | ${yn(d?.cimd)} | ${note} |`;
+    const d2=directory.observations.find(o=>o.url===url);
+    return `| [${name}](${source})${name==='Nest'?' (**Built by us**)':''} | ${a.score===null?'Not scored':a.score+'/5'} | \`${d2.directoryReady}\` | ${counts(d2.tool)} | ${requests[0].status??requests[0].error} | ${yn(d?.pkceS256)} | ${yn(d?.dcr)} | ${yn(d?.cimd)} | ${note} |`;
   };
   return `| Result | Servers |
 | --- | ---: |
@@ -181,10 +185,11 @@ export function readmeSummary({summary:s,observations:rows}) {
 | **Passed all 5 signed-out OAuth discovery checks** | **${s.strictPass} of ${s.challenged}** |
 | Listed PKCE S256 | ${h.s256} of ${s.challenged} |
 | Advertised automatic client setup (DCR or CIMD) | ${h.automatic} of ${s.challenged} |
+| **Passed the automated Claude directory readiness check** | **${directory.summary.ready} of ${directory.summary.total}** |
 | Actual Claude or ChatGPT sign-ins tested | ${s.signInsTested} |
 
-| Server | Score | First reply | S256 | DCR | CIMD | What we saw |
-| --- | :---: | :---: | :---: | :---: | :---: | --- |
+| Server | Score | Directory check (${directory.checkedOn}) | Pass / fail / warn | First reply | S256 | DCR | CIMD | What the OAuth score saw |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 ${sorted.map(line).join('\n')}`;
 }
 export function chart({summary:s}) {

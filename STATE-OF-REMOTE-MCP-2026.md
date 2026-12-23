@@ -8,6 +8,8 @@ PKCE was easy to find. 26 of 26 issuer documents listed S256. Client setup was l
 
 We build Nest and maintain the [certifier](https://github.com/scales-baby/mcp-connector-certifier/tree/4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc). Nest used the same profile and scored **5/5**. Its issuer advertised dynamic registration. We did not create a client.
 
+**Directory readiness is a separate run.** On 2026-12-24 (UTC+8) we ran certifier v1.2.0 with `--directory-check` against the same URLs, and 21 of 30 came back ready. The results and limits are in the [README](README.md#directory-readiness). Everything below describes the earlier OAuth run only.
+
 ## What can a signed-out client learn?
 
 | Observation | Count | What it tells a maintainer |

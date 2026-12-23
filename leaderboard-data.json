@@ -86,6 +86,66 @@
     "signInsTested": 0
   },
   "sourceSha256": "fe40242ca935604044399ac3371da110fa5a38cc8d1e3d9669f9ba0a49cadfc7",
+  "directory": {
+    "checkedOn": "2026-12-24",
+    "timeZone": "UTC+8",
+    "certifierVersion": "1.2.0",
+    "commit": "dfd021d02e847ffdac850d45b69b8815c3d83637",
+    "profile": {
+      "id": "directory-check-v1.2.0",
+      "statuses": {
+        "ready": "The certifier reported ready. No check failed or was blocked. Warnings are allowed.",
+        "not-ready": "The server answered and at least one check failed.",
+        "incomplete": "Nothing failed, but a check was blocked, so the certifier did not report ready. Also used if a metadata lookup was cut short by a timeout, rate limit, server error or our request guard.",
+        "unreachable": "No MCP server answered at the documented URL. No reply, or HTTP 404, 410, 429 or 5xx."
+      },
+      "denominator": "All listed servers, including those that start without sign-in.",
+      "interpretation": "Automated signed-out discovery only. Ready is not approval, and not-ready does not mean the directory would refuse or has refused the server."
+    },
+    "summary": {
+      "total": 30,
+      "ready": 21,
+      "notReady": 7,
+      "incomplete": 1,
+      "unreachable": 1,
+      "readyWithoutSignIn": 2,
+      "failedChecks": [
+        {
+          "id": "registration",
+          "count": 5
+        },
+        {
+          "id": "refresh_token",
+          "count": 2
+        },
+        {
+          "id": "resource_metadata",
+          "count": 1
+        }
+      ],
+      "warningChecks": [
+        {
+          "id": "policy_links",
+          "count": 28
+        },
+        {
+          "id": "server_metadata",
+          "count": 8
+        },
+        {
+          "id": "pkce",
+          "count": 2
+        },
+        {
+          "id": "resource_metadata",
+          "count": 1
+        }
+      ],
+      "posts": 31,
+      "metadataGets": 60
+    },
+    "sourceSha256": "20175cfc97edf56ab3b50b54f1d89a2899e01773a39677457b4758cec883240a"
+  },
   "entries": [
     {
       "id": "mcp.atlassian.com",
@@ -106,7 +166,22 @@
       "cimd": true,
       "allowOrigin": "specific",
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:31.333Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.cloudflare.com",
@@ -127,7 +202,22 @@
       "cimd": true,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T19:59:51.848Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.datadoghq.com",
@@ -148,7 +238,22 @@
       "cimd": false,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:22.325Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.intercom.com",
@@ -169,7 +274,22 @@
       "cimd": false,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:35.134Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.linear.app",
@@ -190,7 +310,22 @@
       "cimd": true,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T19:59:55.425Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.monday.com",
@@ -211,7 +346,22 @@
       "cimd": true,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:51.046Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.neon.tech",
@@ -232,7 +382,22 @@
       "cimd": true,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:55.059Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.netlify.com",
@@ -253,7 +418,22 @@
       "cimd": false,
       "allowOrigin": "*",
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:27.080Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.notion.com",
@@ -274,7 +454,22 @@
       "cimd": true,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:06.638Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.posthog.com",
@@ -295,7 +490,22 @@
       "cimd": true,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:51.417Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.sentry.dev",
@@ -316,7 +526,22 @@
       "cimd": true,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T19:59:58.988Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.squareup.com",
@@ -337,7 +562,22 @@
       "cimd": false,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:44.076Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.stripe.com",
@@ -358,7 +598,22 @@
       "cimd": false,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:02.674Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.vercel.com",
@@ -379,7 +634,22 @@
       "cimd": true,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:14.801Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "nest.scales.baby",
@@ -400,7 +670,22 @@
       "cimd": false,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T19:59:48.110Z",
+        "passed": 7,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.clickup.com",
@@ -423,7 +708,24 @@
       "gaps": [
         "refresh"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "not-ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:46.353Z",
+        "passed": 6,
+        "failed": 1,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [
+          "refresh_token"
+        ],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.figma.com",
@@ -446,7 +748,23 @@
       "gaps": [
         "public_client"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:22.428Z",
+        "passed": 6,
+        "failed": 0,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "server_metadata",
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.prisma.io",
@@ -469,7 +787,24 @@
       "gaps": [
         "refresh"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "not-ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:59.353Z",
+        "passed": 6,
+        "failed": 1,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [
+          "refresh_token"
+        ],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.webflow.com",
@@ -492,7 +827,23 @@
       "gaps": [
         "pkce_extra"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:47.840Z",
+        "passed": 6,
+        "failed": 0,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "pkce",
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "api.githubcopilot.com",
@@ -516,7 +867,25 @@
         "public_client",
         "registration"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "not-ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:10.221Z",
+        "passed": 5,
+        "failed": 1,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [
+          "registration"
+        ],
+        "warningChecks": [
+          "server_metadata",
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.asana.com",
@@ -540,7 +909,25 @@
         "public_client",
         "registration"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "not-ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:26.578Z",
+        "passed": 5,
+        "failed": 1,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [
+          "registration"
+        ],
+        "warningChecks": [
+          "server_metadata",
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.box.com",
@@ -564,7 +951,24 @@
         "public_client",
         "registration"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "not-ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:40.925Z",
+        "passed": 6,
+        "failed": 1,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [
+          "registration"
+        ],
+        "warningChecks": [
+          "server_metadata"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.hubspot.com",
@@ -588,7 +992,25 @@
         "public_client",
         "registration"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "not-ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:35.861Z",
+        "passed": 5,
+        "failed": 1,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [
+          "registration"
+        ],
+        "warningChecks": [
+          "server_metadata",
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.supabase.com",
@@ -612,7 +1034,24 @@
         "public_client",
         "pkce_extra"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:18.721Z",
+        "passed": 5,
+        "failed": 0,
+        "warnings": 3,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "server_metadata",
+          "pkce",
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.slack.com",
@@ -637,7 +1076,26 @@
         "public_client",
         "registration"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "not-ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:18.079Z",
+        "passed": 4,
+        "failed": 2,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [
+          "resource_metadata",
+          "registration"
+        ],
+        "warningChecks": [
+          "server_metadata",
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "huggingface.co",
@@ -660,7 +1118,23 @@
       "gaps": [],
       "exclusions": [
         "resource_challenge"
-      ]
+      ],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:04.513Z",
+        "passed": 6,
+        "failed": 0,
+        "warnings": 2,
+        "blocked": 0,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "server_metadata",
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "learn.microsoft.com",
@@ -681,7 +1155,22 @@
       "cimd": null,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:31.712Z",
+        "passed": 1,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 6,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.context7.com",
@@ -702,7 +1191,25 @@
       "cimd": true,
       "allowOrigin": "*",
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "incomplete",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:08.756Z",
+        "passed": 5,
+        "failed": 0,
+        "warnings": 2,
+        "blocked": 1,
+        "notApplicable": 0,
+        "failedChecks": [],
+        "warningChecks": [
+          "resource_metadata",
+          "policy_links"
+        ],
+        "blockedChecks": [
+          "challenge"
+        ]
+      }
     },
     {
       "id": "mcp.deepwiki.com",
@@ -723,7 +1230,22 @@
       "cimd": null,
       "allowOrigin": null,
       "gaps": [],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "ready",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:01:13.321Z",
+        "passed": 1,
+        "failed": 0,
+        "warnings": 1,
+        "blocked": 0,
+        "notApplicable": 6,
+        "failedChecks": [],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": []
+      }
     },
     {
       "id": "mcp.paypal.com",
@@ -746,7 +1268,30 @@
       "gaps": [
         "http_404"
       ],
-      "exclusions": []
+      "exclusions": [],
+      "directoryReady": "unreachable",
+      "directoryCheck": {
+        "checkedOn": "2026-12-24",
+        "checkedAt": "2026-12-23T20:00:38.712Z",
+        "passed": 1,
+        "failed": 2,
+        "warnings": 1,
+        "blocked": 4,
+        "notApplicable": 0,
+        "failedChecks": [
+          "challenge",
+          "resource_metadata"
+        ],
+        "warningChecks": [
+          "policy_links"
+        ],
+        "blockedChecks": [
+          "server_metadata",
+          "pkce",
+          "refresh_token",
+          "registration"
+        ]
+      }
     }
   ]
 }

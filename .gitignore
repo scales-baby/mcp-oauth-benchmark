@@ -3,3 +3,4 @@
 .run-*/
 node_modules/
 .DS_Store
+.certifier-v1.2.0/
