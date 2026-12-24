@@ -3,6 +3,12 @@
 [![CI](https://github.com/scales-baby/mcp-oauth-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/scales-baby/mcp-oauth-benchmark/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+> **[Check your own MCP server](https://nest.scales.baby/mcp-checker/)** in the browser. Paste its URL and get a score out of 100, free and with no sign-up.
+>
+> **[Browse the interactive leaderboard](https://nest.scales.baby/mcp-leaderboard/)** to search and filter all 30 servers.
+>
+> Disclosure: [Nest](https://nest.scales.baby/) is our own server. It is live in Claude's official Connectors Directory, the [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.scales-baby/nest) and [Glama](https://glama.ai/mcp/connectors/io.github.scales-baby/nest).
+
 How far can an MCP client get with only the URL from a provider's setup guide? We sent one signed-out request to each of 30 documented remote MCP servers on 2026-12-23, then read the public OAuth metadata.
 
 On 2026-12-24 we also ran the certifier's `--directory-check` on the same 30 URLs, to see which ones pass an automated readiness check for [Claude's Connectors Directory](https://claude.com/docs/connectors/directory). [What that check covers, and what it can't tell you](#directory-readiness).
