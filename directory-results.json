@@ -7,7 +7,7 @@
   "certifier": {
     "repository": "https://github.com/scales-baby/mcp-connector-certifier",
     "version": "1.2.0",
-    "commit": "dfd021d02e847ffdac850d45b69b8815c3d83637",
+    "commit": "7abd9e6f3ac4981e4cde25ee650a440111f5ac90",
     "tarball": "https://github.com/scales-baby/mcp-connector-certifier/releases/download/v1.2.0/mcp-connector-certifier-1.2.0.tgz",
     "tarballSha256": "22191a512b9cb4aabda3c96bdd222ab6f9af00372689ed832f6210fb8a32838c",
     "hashes": {
@@ -33,7 +33,7 @@
     },
     "engine": {
       "endpoints.json": "cfb5efeb7ff8440d691dcb71b6b4d5cc952b69d783a37aed08885eb72cc0ed2c",
-      "collect-directory.mjs": "2d3e755f7c146fbf09db68257ea1010622d1fcb82b96dfc6d4a41b8747903c7c",
+      "collect-directory.mjs": "cd86a154062f261684b67e02ac4f4d2eee14c7a94b35464f2188fbf00a9a7818",
       "directory-guard.mjs": "540de8a91712fb67444175f287398a59582bce24e416e112d8ca1c8df25a5870"
     }
   },

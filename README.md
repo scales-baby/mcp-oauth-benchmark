@@ -164,7 +164,8 @@ node publish.mjs .run-my-snapshot/observations.json
 npm run verify
 ```
 
-- `build:cli` fetches the [certifier at commit 4b0e3dd](https://github.com/scales-baby/mcp-connector-certifier/tree/4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc) and builds it in `.certifier/`. It needs Git and npm. `collect` refuses to start unless the built files match the recorded hashes.
+- `build:cli` fetches the [certifier at commit 097236a](https://github.com/scales-baby/mcp-connector-certifier/tree/097236a1aa8919606adc57c74c06c6d9757fd068) and builds it in `.certifier/`. It needs Git and npm. `collect` refuses to start unless the built files match the recorded hashes.
+- Certifier commit ids here were updated on 2026-12-24, after that repository's commit metadata was rewritten. Its source files and the recorded build hashes are unchanged. The two collector scripts changed only by that id, and their hashes in the results were re-recorded to match. Every observation and score is unchanged. The files attached to releases up to v1.1.0 keep the old ids.
 - `test:cli` runs that CLI against a fake server, to show that only discovery requests get out.
 - `collect` sends each server one `initialize` and at most six public metadata GETs, at least 1.1 seconds apart. It follows no redirects, makes no retries and stops on a rate limit. [policy.mjs](policy.mjs) blocks everything else.
 - `publish.mjs` replaces the results in this folder and the tables above. The rest of this README, and the notes in the report, describe the 2026-12-23 run, so review them before you share new numbers.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-12-23T15:06:43.316Z",
   "certifierVersion": "1.0.0",
-  "commit": "4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc",
+  "commit": "097236a1aa8919606adc57c74c06c6d9757fd068",
   "profile": {
     "id": "public-discovery-v1",
     "conditions": [
@@ -85,12 +85,12 @@
     ],
     "signInsTested": 0
   },
-  "sourceSha256": "fe40242ca935604044399ac3371da110fa5a38cc8d1e3d9669f9ba0a49cadfc7",
+  "sourceSha256": "fc83ad1eb7f5e57c63e246ebacf37d8a13f6c173109de766a8a69f8bf7793e7d",
   "directory": {
     "checkedOn": "2026-12-24",
     "timeZone": "UTC+8",
     "certifierVersion": "1.2.0",
-    "commit": "dfd021d02e847ffdac850d45b69b8815c3d83637",
+    "commit": "7abd9e6f3ac4981e4cde25ee650a440111f5ac90",
     "profile": {
       "id": "directory-check-v1.2.0",
       "statuses": {
@@ -144,7 +144,7 @@
       "posts": 31,
       "metadataGets": 60
     },
-    "sourceSha256": "20175cfc97edf56ab3b50b54f1d89a2899e01773a39677457b4758cec883240a"
+    "sourceSha256": "897bce9f35ccd3f4456587a96abe01855cccc7080071cb8827b7842b68324f48"
   },
   "entries": [
     {

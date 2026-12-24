@@ -2,7 +2,7 @@
 # Fetch and build only the audited release. Run from the benchmark directory.
 set -eu
 cd "$(dirname "$0")"
-rev=4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc
+rev=097236a1aa8919606adc57c74c06c6d9757fd068
 if [ ! -e .certifier ]; then
   git init --quiet .certifier
   git -C .certifier remote add origin https://github.com/scales-baby/mcp-connector-certifier.git

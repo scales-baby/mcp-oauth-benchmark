@@ -6,7 +6,7 @@
 
 PKCE was easy to find. 26 of 26 issuer documents listed S256. Client setup was less consistent. 21 advertised an automatic registration route. The rest may require a client ID from the provider.
 
-We build Nest and maintain the [certifier](https://github.com/scales-baby/mcp-connector-certifier/tree/4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc). Nest used the same profile and scored **5/5**. Its issuer advertised dynamic registration. We did not create a client.
+We build Nest and maintain the [certifier](https://github.com/scales-baby/mcp-connector-certifier/tree/097236a1aa8919606adc57c74c06c6d9757fd068). Nest used the same profile and scored **5/5**. Its issuer advertised dynamic registration. We did not create a client.
 
 **Directory readiness is a separate run.** On 2026-12-24 (UTC+8) we ran certifier v1.2.0 with `--directory-check` against the same URLs, and 21 of 30 came back ready. The results and limits are in the [README](README.md#directory-readiness). Everything below describes the earlier OAuth run only.
 
@@ -32,7 +32,7 @@ We build Nest and maintain the [certifier](https://github.com/scales-baby/mcp-co
 
 One point each for a passing certifier challenge, protected resource document, issuer document and PKCE advertisement. A fifth point requires either an HTTPS `registration_endpoint` or both CIMD fields (`client_id_metadata_document_supported: true` and `none` in `token_endpoint_auth_methods_supported`). A warning costs that point. These are our criteria. Neither vendor issues this score.
 
-The first four checks are `oauth.challenge`, `oauth.resource_metadata`, `oauth.server_metadata` and `oauth.pkce_advertised` in [v1.0.0](https://github.com/scales-baby/mcp-connector-certifier/blob/4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc/src/certifier.ts). The issuer check covers matching identity, HTTPS authorization and token URLs, the code response type and applicable grants. It warns about absent refresh and public-client methods. The PKCE check warns when `plain` is also listed. The fifth criterion reads the declarations directly because registration was disabled.
+The first four checks are `oauth.challenge`, `oauth.resource_metadata`, `oauth.server_metadata` and `oauth.pkce_advertised` in [v1.0.0](https://github.com/scales-baby/mcp-connector-certifier/blob/097236a1aa8919606adc57c74c06c6d9757fd068/src/certifier.ts). The issuer check covers matching identity, HTTPS authorization and token URLs, the code response type and applicable grants. It warns about absent refresh and public-client methods. The PKCE check warns when `plain` is also listed. The fifth criterion reads the declarations directly because registration was disabled.
 
 Of 30 initializations, 26 returned 401. We could score 25 of those, with 15/25 fully green. The headline keeps incomplete 401s in the denominator. No endpoint received zero for an untested operation.
 
@@ -143,7 +143,7 @@ The provider names link to first-party instructions. HTTP codes follow request o
 
 We chose one publicly documented HTTP URL per service, including the US endpoint for Intercom and US1 for Datadog. This is a convenience sample from one network and one time window. It does not estimate the ecosystem. We excluded private connection strings and account-specific URLs. The [source manifest](endpoints.json) records the exact URL and documentation for each selection.
 
-- **Window** from 2026-12-23T15:04:39.661Z to 2026-12-23T15:06:43.316Z, UTC. Node v26.10.0. [Certifier commit 4b0e3ddc6c73](https://github.com/scales-baby/mcp-connector-certifier/commit/4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc).
+- **Window** from 2026-12-23T15:04:39.661Z to 2026-12-23T15:06:43.316Z, UTC. Node v26.10.0. [Certifier commit 097236a1aa89](https://github.com/scales-baby/mcp-connector-certifier/commit/097236a1aa8919606adc57c74c06c6d9757fd068).
 - **Traffic** totaled 30 ordinary `initialize` POSTs using MCP `2025-11-25` and 58 public discovery GETs. One process at a time, at least 1100 ms between requests. Each CLI request had a 10-second budget including the metadata delay. We followed no redirects, tried no alternate MCP paths and made no retries.
 - **Discovery** followed the [MCP flow](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) for [protected resources](https://www.rfc-editor.org/rfc/rfc9728.html) and [issuer metadata](https://www.rfc-editor.org/rfc/rfc8414.html), with OpenID discovery fallback. Only the first issuer was considered. We kept to the configured vendor domains and allowed metadata paths. Filters and errors appear in the JSON.
 - **Scope** excluded credentials, registration, tool calls, token tests, malformed inputs and sign-in. We used the actual CLI with a network filter. Its aggregate exit verdict includes intentionally omitted checks and has no role in this benchmark. Use `analysis.checks` for observed statuses. A CLI registration pass can reflect CIMD metadata alone.

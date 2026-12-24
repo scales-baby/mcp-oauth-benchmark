@@ -9,7 +9,7 @@ import manifest from './endpoints.json' with {type:'json'};
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 if (process.argv.length!==3 || !/^--run=[a-z0-9-]{1,40}$/.test(process.argv[2])) throw new Error('Choose an unused --run=label');
 const dir='.run-'+process.argv[2].slice(6);
-const commit='4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc';
+const commit='097236a1aa8919606adc57c74c06c6d9757fd068';
 const cli='.certifier/dist/cli.js';
 const hash = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 const hashes = {

@@ -27,7 +27,7 @@ const version=execFileSync(process.execPath,[cli,'--version'],{encoding:'utf8',e
 if(version!=='1.2.0') throw new Error('Wrong version');
 const flags=['--directory-check','--no-badge','--json'];
 const certifier={
-  repository:'https://github.com/scales-baby/mcp-connector-certifier',version,commit:'dfd021d02e847ffdac850d45b69b8815c3d83637',
+  repository:'https://github.com/scales-baby/mcp-connector-certifier',version,commit:'7abd9e6f3ac4981e4cde25ee650a440111f5ac90',
   tarball:'https://github.com/scales-baby/mcp-connector-certifier/releases/download/v1.2.0/mcp-connector-certifier-1.2.0.tgz',
   tarballSha256:'22191a512b9cb4aabda3c96bdd222ab6f9af00372689ed832f6210fb8a32838c',
   hashes,flags,node:process.version,limits,

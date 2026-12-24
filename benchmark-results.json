@@ -6,7 +6,7 @@
   "certifier": {
     "repository": "https://github.com/scales-baby/mcp-connector-certifier",
     "version": "1.0.0",
-    "commit": "4b0e3ddc6c73af0b459caa40fd64be18fc4fa4dc",
+    "commit": "097236a1aa8919606adc57c74c06c6d9757fd068",
     "node": "v26.10.0",
     "hashes": {
       "endpoints.json": "cfb5efeb7ff8440d691dcb71b6b4d5cc952b69d783a37aed08885eb72cc0ed2c",
@@ -28,7 +28,7 @@
       "--no-calls"
     ],
     "engine": {
-      "collect.mjs": "5467be8025931107bc335cd1c83a37f740d9d8cf23407dcebd6583ba7f1eecc0",
+      "collect.mjs": "8248f52587e03a3cfeb645e7caae9e41891a5cf7eb275d08c2909e66fa9cc5f1",
       "policy.mjs": "b075bb37640a61f64df323972892e1e6651f3703b3836607a145a13100baa0d4",
       "public-only.mjs": "d6c18f965453a40292d5ded89d0a37fcf178e7069d162aa88cc620b3978c1c4f"
     }
